@@ -6,7 +6,9 @@ Work in progress.
 
 ## Live Demo
 
-Live demo: `<your-render-service-url>` (deploying via `render.yaml`)
+Try the live Gradio & FastAPI demo (ask questions over the sample handbook and NIST PDFs or upload your own docs): https://rag-docs-assistant-7sv0.onrender.com/
+
+> Note: This free Render instance sleeps when idle, so the first page load can take up to a minute to wake up.
 
 ## Deployment (Render Free Tier)
 
