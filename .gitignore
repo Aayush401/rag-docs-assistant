@@ -7,3 +7,5 @@ data/uploads/
 .pytest_cache/
 .ruff_cache/
 *.log
+.coverage
+eval/draft_questions.json
