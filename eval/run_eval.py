@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import random
 import re
 import sys
 import time
@@ -22,14 +23,16 @@ from app.retriever import get_retriever
 
 _CITATION_RE = re.compile(r"\[(\d+(?:\s*[-–,]\s*\d+)*)\]")
 _REFUSAL_SUBSTRING = "i could not find this in the provided documents"
+_WHITESPACE_RE = re.compile(r"\s+")
 
 _JUDGE_SYSTEM_PROMPT = (
     "You are a strict RAG answer grader. Score the candidate answer from 1 to 5 against "
-    "the reference answer:\n"
-    "- 5: Fully correct and complete.\n"
-    "- 3: Partly correct or missing key details.\n"
+    "the reference answer using this exact rubric:\n"
+    "- 5: Every fact in the reference answer is present and nothing contradicts it.\n"
+    "- 4: Core answer is correct, but one minor detail from the reference is missing.\n"
+    "- 3: Partly correct; missing key facts or incomplete.\n"
+    "- 2: Mostly wrong or misses the main point.\n"
     "- 1: Wrong, irrelevant, or contradicts the reference answer.\n"
-    "(Use 2 or 4 when between levels.)\n"
     'Output ONLY valid JSON: {"score": <int 1..5>, "reason": "<short reason>"}.'
 )
 
@@ -90,17 +93,19 @@ def compute_percentile(values: list[float], pct: float) -> float:
 
 
 def compute_keyword_score(answer: str, expected_keywords: list[str]) -> float:
-    """Compute case-insensitive fraction of expected_keywords present in answer."""
+    """Compute case-insensitive, whitespace-normalized keyword match fraction."""
     if not expected_keywords:
         return 0.0
-    lowered = answer.lower()
-    matched = sum(1 for kw in expected_keywords if kw.lower() in lowered)
+    normalized_answer = _WHITESPACE_RE.sub(" ", answer.lower())
+    matched = sum(
+        1 for kw in expected_keywords if _WHITESPACE_RE.sub(" ", kw.lower()) in normalized_answer
+    )
     return matched / len(expected_keywords)
 
 
 def is_refusal(answer: str) -> bool:
     """Return True if the answer contains the standard refusal phrase."""
-    return _REFUSAL_SUBSTRING in answer.lower()
+    return _REFUSAL_SUBSTRING in _WHITESPACE_RE.sub(" ", answer.lower())
 
 
 def has_valid_citation(answer: str, num_sources: int) -> bool:
@@ -149,7 +154,7 @@ def _parse_judge_json(raw_text: str) -> tuple[int, str] | None:
 
     score = data.get("score")
     reason = str(data.get("reason", "")).strip()
-    if not isinstance(score, int) or not (1 <= score <= 5):
+    if isinstance(score, bool) or not isinstance(score, int) or not (1 <= score <= 5):
         return None
     return score, reason
 
@@ -183,6 +188,11 @@ def _judge_answer(
         if attempt == 0 and sleep_seconds > 0:
             time.sleep(sleep_seconds)
     return None, "error: invalid judge JSON", judge_ms_total
+
+
+def _count_hits(ranks: list[int | None], k: int) -> int:
+    """Count how many items achieved a hit at or before rank k."""
+    return sum(1 for rank in ranks if rank is not None and rank <= k)
 
 
 def _evaluate_retrieval(
@@ -246,12 +256,19 @@ def _evaluate_retrieval(
                 }
             )
 
-        per_file_hit5 = {
-            fname: round(compute_hit_rate(file_ranks, 5), 4)
+        per_file_stats = {
+            fname: {
+                "rate": round(compute_hit_rate(file_ranks, 5), 4),
+                "hits": _count_hits(file_ranks, 5),
+                "total": len(file_ranks),
+            }
             for fname, file_ranks in sorted(ranks_by_file.items())
         }
         retrieval_metrics[mode] = {
             "count": len(ranks),
+            "hit_1_count": _count_hits(ranks, 1),
+            "hit_3_count": _count_hits(ranks, 3),
+            "hit_5_count": _count_hits(ranks, 5),
             "hit_rate@1": round(compute_hit_rate(ranks, 1), 4),
             "hit_rate@3": round(compute_hit_rate(ranks, 3), 4),
             "hit_rate@5": round(compute_hit_rate(ranks, 5), 4),
@@ -259,7 +276,7 @@ def _evaluate_retrieval(
             "avg_latency_ms": round(sum(latencies) / len(latencies), 2) if latencies else 0.0,
             "p50_latency_ms": round(compute_percentile(latencies, 50), 2),
             "p95_latency_ms": round(compute_percentile(latencies, 95), 2),
-            "hit_rate@5_by_file": per_file_hit5,
+            "hit_rate@5_by_file": per_file_stats,
         }
 
     return retrieval_metrics, rows
@@ -307,6 +324,13 @@ def _save_outputs(
     (results_dir / "report.md").write_text(_build_markdown_report(metrics), encoding="utf-8")
 
 
+def _fmt_rate_with_counts(rate: float | None, hits: int, total: int) -> str:
+    """Format a rate as '94.1% (32/34)' or 'n/a' when total is zero."""
+    if rate is None or total <= 0:
+        return "n/a"
+    return f"{rate * 100:.1f}% ({hits}/{total})"
+
+
 def _fmt_metric(value: float | None, fmt: str = ".3f") -> str:
     """Format an optional metric value, returning 'n/a' when missing."""
     return "n/a" if value is None else format(value, fmt)
@@ -340,9 +364,13 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
     ]
 
     for mode, stats in metrics["retrieval"].items():
+        n = stats["count"]
+        h1 = _fmt_rate_with_counts(stats["hit_rate@1"], stats["hit_1_count"], n)
+        h3 = _fmt_rate_with_counts(stats["hit_rate@3"], stats["hit_3_count"], n)
+        h5 = _fmt_rate_with_counts(stats["hit_rate@5"], stats["hit_5_count"], n)
         lines.append(
-            f"| `{mode}` | {stats['hit_rate@1']:.3f} | {stats['hit_rate@3']:.3f} | "
-            f"{stats['hit_rate@5']:.3f} | {stats['mrr']:.3f} | {stats['avg_latency_ms']:.1f} |"
+            f"| `{mode}` | {h1} | {h3} | {h5} | "
+            f"{stats['mrr']:.3f} | {stats['avg_latency_ms']:.1f} |"
         )
 
     lines.extend(["", "### Hit@5 by Source File", ""])
@@ -354,8 +382,16 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
         sep = "| --- | " + " | ".join("---:" for _ in all_files) + " |"
         lines.extend([header, sep])
         for mode, stats in metrics["retrieval"].items():
-            vals = " | ".join(f"{stats['hit_rate@5_by_file'].get(f, 0.0):.3f}" for f in all_files)
-            lines.append(f"| `{mode}` | {vals} |")
+            cells: list[str] = []
+            for fname in all_files:
+                fstat = stats["hit_rate@5_by_file"].get(fname)
+                if isinstance(fstat, dict):
+                    cells.append(
+                        _fmt_rate_with_counts(fstat["rate"], fstat["hits"], fstat["total"])
+                    )
+                else:
+                    cells.append("n/a")
+            lines.append(f"| `{mode}` | " + " | ".join(cells) + " |")
 
     lines.extend(["", "## Full RAG Pipeline", ""])
     full = metrics.get("full_rag", {})
@@ -365,19 +401,42 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
         lines.extend(
             [
                 (
-                    "| Mode | Judge Avg | Keyword Score | Citation Rate | "
-                    "Refusal Acc | False Refusal | P50 (ms) | P95 (ms) |"
+                    "| Mode | Judge Avg | Judge Errors | Keyword Score | Citation Rate "
+                    "| Refused | Refusal Acc | False Refusal | P50 (ms) | P95 (ms) |"
                 ),
-                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
         for mode, stats in full.items():
+            judge_str = (
+                f"{stats['judge_avg']:.2f} ({stats['judge_count']}/{stats['judge_attempted']})"
+                if stats["judge_avg"] is not None
+                else "n/a"
+            )
+            kw_str = (
+                f"{stats['keyword_avg'] * 100:.1f}% ({stats['answerable_answered']} ans)"
+                if stats["keyword_avg"] is not None
+                else "n/a"
+            )
+            cit_str = _fmt_rate_with_counts(
+                stats["citation_rate"],
+                stats["citation_cited_count"],
+                stats["citation_total_count"],
+            )
+            refused_str = f"{stats['refused_count']}/{stats['answered_total']}"
+            ref_acc_str = _fmt_rate_with_counts(
+                stats["refusal_accuracy"],
+                stats["refusal_hits"],
+                stats["refusal_total"],
+            )
+            false_ref_str = _fmt_rate_with_counts(
+                stats["false_refusal_rate"],
+                stats["false_refusal_hits"],
+                stats["false_refusal_total"],
+            )
             lines.append(
-                f"| `{mode}` | {_fmt_metric(stats['judge_avg'], '.2f')} | "
-                f"{_fmt_metric(stats['keyword_avg'])} | "
-                f"{_fmt_metric(stats['citation_rate'])} | "
-                f"{_fmt_metric(stats['refusal_accuracy'])} | "
-                f"{_fmt_metric(stats['false_refusal_rate'])} | "
+                f"| `{mode}` | {judge_str} | {stats['judge_errors']} | {kw_str} | {cit_str} | "
+                f"{refused_str} | {ref_acc_str} | {false_ref_str} | "
                 f"{_fmt_metric(stats['p50_latency_ms'], '.1f')} | "
                 f"{_fmt_metric(stats['p95_latency_ms'], '.1f')} |"
             )
@@ -395,7 +454,7 @@ def _evaluate_full_rag(
     metrics: dict[str, Any],
     rows: list[dict[str, Any]],
 ) -> tuple[str, str]:
-    """Run full RAG + LLM judge evaluation and save partial results along the way."""
+    """Run full RAG + LLM judge evaluation across ALL questions and save progress."""
     llm = get_llm()
     retriever = get_retriever()
     used_provider = "unknown"
@@ -406,10 +465,17 @@ def _evaluate_full_rag(
             retriever.retrieve(questions[0]["question"], k=top_k, mode=mode)
 
         judge_scores: list[int] = []
+        judge_attempted = 0
+        judge_errors = 0
         keyword_scores: list[float] = []
-        citations: list[bool] = []
-        refusals_unans: list[bool] = []
-        false_refusals: list[bool] = []
+        non_refused_cited = 0
+        non_refused_total = 0
+        refused_total = 0
+        answered_total = 0
+        refusal_hits = 0
+        refusal_total = 0
+        false_refusal_hits = 0
+        false_refusal_total = 0
         latencies: list[float] = []
         errors = 0
 
@@ -438,8 +504,8 @@ def _evaluate_full_rag(
                         "rank": "",
                         "answer": f"error: {type(last_exc).__name__ if last_exc else 'unknown'}",
                         "keyword_score": "",
-                        "judge_score": "",
-                        "judge_reason": "error",
+                        "judge_score": "error",
+                        "judge_reason": "pipeline error",
                         "latency_ms": "",
                         "retrieval_ms": "",
                         "llm_ms": "",
@@ -461,21 +527,31 @@ def _evaluate_full_rag(
             if response.model and response.model != "none":
                 used_model = response.model
 
+            answered_total += 1
             latencies.append(response.latency_ms)
             refused = is_refusal(response.answer)
-
-            cited_flag: bool | str = ""
-            judge_ms_val: float | str = ""
-
-            if q.get("answerable", False):
-                kw_score = compute_keyword_score(response.answer, q.get("expected_keywords", []))
-                keyword_scores.append(kw_score)
-                false_refusals.append(refused)
+            if refused:
+                refused_total += 1
+                cited_flag: bool | str = ""
+            else:
+                non_refused_total += 1
                 cited_flag = has_valid_citation(response.answer, len(response.sources))
-                citations.append(cited_flag)
+                if cited_flag:
+                    non_refused_cited += 1
+
+            judge_ms_val: float | str = ""
+            if q.get("answerable", False):
+                kw_score: float | str = compute_keyword_score(
+                    response.answer, q.get("expected_keywords", [])
+                )
+                keyword_scores.append(float(kw_score))
+                false_refusal_total += 1
+                if refused:
+                    false_refusal_hits += 1
 
                 if sleep_seconds > 0:
                     time.sleep(sleep_seconds)
+                judge_attempted += 1
                 j_score, j_reason, judge_ms = _judge_answer(
                     llm,
                     q["question"],
@@ -484,15 +560,21 @@ def _evaluate_full_rag(
                     sleep_seconds,
                 )
                 judge_ms_val = round(judge_ms, 2)
-                if j_score is not None:
+                if j_score is None:
+                    judge_errors += 1
+                    csv_judge_score: int | str = "error"
+                else:
                     judge_scores.append(j_score)
+                    csv_judge_score = j_score
             else:
                 kw_score = ""
-                j_score = ""
+                csv_judge_score = ""
                 j_reason = ""
-                refusals_unans.append(refused)
+                refusal_total += 1
+                if refused:
+                    refusal_hits += 1
 
-            hit_flag = False
+            hit_flag: bool | str = ""
             if q.get("answerable", False):
                 hit_flag = any(
                     is_hit(
@@ -507,11 +589,11 @@ def _evaluate_full_rag(
                 {
                     "question_id": q["id"],
                     "mode": f"rag:{mode}",
-                    "hit": hit_flag if q.get("answerable", False) else "",
+                    "hit": hit_flag,
                     "rank": "",
                     "answer": response.answer,
                     "keyword_score": round(kw_score, 4) if isinstance(kw_score, float) else "",
-                    "judge_score": j_score if j_score is not None else "",
+                    "judge_score": csv_judge_score,
                     "judge_reason": j_reason,
                     "latency_ms": round(response.latency_ms, 2),
                     "retrieval_ms": round(float(rag_meta.get("retrieval_ms", 0.0)), 2),
@@ -531,16 +613,30 @@ def _evaluate_full_rag(
                 "judge_avg": round(sum(judge_scores) / len(judge_scores), 3)
                 if judge_scores
                 else None,
+                "judge_count": len(judge_scores),
+                "judge_attempted": judge_attempted,
+                "judge_errors": judge_errors,
                 "keyword_avg": round(sum(keyword_scores) / len(keyword_scores), 4)
                 if keyword_scores
                 else None,
-                "citation_rate": round(sum(citations) / len(citations), 4) if citations else None,
-                "refusal_accuracy": round(sum(refusals_unans) / len(refusals_unans), 4)
-                if refusals_unans
+                "answerable_answered": len(keyword_scores),
+                "citation_rate": round(non_refused_cited / non_refused_total, 4)
+                if non_refused_total
                 else None,
-                "false_refusal_rate": round(sum(false_refusals) / len(false_refusals), 4)
-                if false_refusals
+                "citation_cited_count": non_refused_cited,
+                "citation_total_count": non_refused_total,
+                "refused_count": refused_total,
+                "answered_total": answered_total,
+                "refusal_accuracy": round(refusal_hits / refusal_total, 4)
+                if refusal_total
                 else None,
+                "refusal_hits": refusal_hits,
+                "refusal_total": refusal_total,
+                "false_refusal_rate": round(false_refusal_hits / false_refusal_total, 4)
+                if false_refusal_total
+                else None,
+                "false_refusal_hits": false_refusal_hits,
+                "false_refusal_total": false_refusal_total,
                 "p50_latency_ms": round(compute_percentile(latencies, 50), 2),
                 "p95_latency_ms": round(compute_percentile(latencies, 95), 2),
                 "errors": errors,
@@ -553,6 +649,33 @@ def _evaluate_full_rag(
                 time.sleep(sleep_seconds)
 
     return used_provider, used_model
+
+
+def _print_sample_judged_answers(
+    questions: list[dict[str, Any]],
+    rows: list[dict[str, Any]],
+    sample_size: int = 5,
+) -> None:
+    """Print 5 randomly chosen judged answers with question, reference, answer, score, reason."""
+    q_by_id = {q["id"]: q for q in questions}
+    judged = [
+        row
+        for row in rows
+        if row["mode"].startswith("rag:") and isinstance(row["judge_score"], int)
+    ]
+    if not judged:
+        return
+
+    rng = random.Random(42)
+    picks = rng.sample(judged, min(sample_size, len(judged)))
+    print("\n=== Sampled Judged Answers ===")
+    for idx, row in enumerate(picks, start=1):
+        q = q_by_id.get(row["question_id"], {})
+        print(f"\n[{idx}] {row['question_id']} ({row['mode']})")
+        print(f"  Question:  {q.get('question', '')}")
+        print(f"  Reference: {q.get('reference_answer', '')}")
+        print(f"  Answer:    {row['answer']}")
+        print(f"  Score:     {row['judge_score']} | Reason: {row['judge_reason']}")
 
 
 def parse_args() -> argparse.Namespace:
@@ -612,7 +735,7 @@ def main() -> None:
             "total_questions": len(questions),
             "answerable_questions": answerable_count,
             "unanswerable_questions": unanswerable_count,
-            "llm_provider": "N/A (--quick)" if args.quick else settings.GROQ_MODEL,
+            "llm_provider": "N/A (--quick)" if args.quick else "pending",
             "llm_model": "N/A (--quick)" if args.quick else "pending",
         },
         "retrieval": retrieval_metrics,
@@ -634,20 +757,34 @@ def main() -> None:
 
     print("\n=== Retrieval Summary ===")
     for mode, stats in metrics["retrieval"].items():
+        n = stats["count"]
+        h1 = _fmt_rate_with_counts(stats["hit_rate@1"], stats["hit_1_count"], n)
+        h3 = _fmt_rate_with_counts(stats["hit_rate@3"], stats["hit_3_count"], n)
+        h5 = _fmt_rate_with_counts(stats["hit_rate@5"], stats["hit_5_count"], n)
         print(
-            f"  {mode:14s} | Hit@1={stats['hit_rate@1']:.3f} "
-            f"Hit@3={stats['hit_rate@3']:.3f} Hit@5={stats['hit_rate@5']:.3f} "
+            f"  {mode:14s} | Hit@1={h1} Hit@3={h3} Hit@5={h5} "
             f"MRR={stats['mrr']:.3f} avg={stats['avg_latency_ms']:.1f}ms"
         )
     if metrics["full_rag"]:
         print("\n=== Full RAG Summary ===")
         for mode, stats in metrics["full_rag"].items():
+            cit = _fmt_rate_with_counts(
+                stats["citation_rate"],
+                stats["citation_cited_count"],
+                stats["citation_total_count"],
+            )
+            ref = _fmt_rate_with_counts(
+                stats["refusal_accuracy"],
+                stats["refusal_hits"],
+                stats["refusal_total"],
+            )
             print(
                 f"  {mode:14s} | Judge={_fmt_metric(stats['judge_avg'], '.2f')} "
-                f"KW={_fmt_metric(stats['keyword_avg'])} "
-                f"Cit={_fmt_metric(stats['citation_rate'])} "
-                f"Refusal={_fmt_metric(stats['refusal_accuracy'])}"
+                f"(errors={stats['judge_errors']}) KW={_fmt_metric(stats['keyword_avg'])} "
+                f"Cit={cit} Refused={stats['refused_count']}/{stats['answered_total']} "
+                f"RefusalAcc={ref}"
             )
+        _print_sample_judged_answers(questions, rows)
     print(f"\nSaved results to {results_dir}.")
 
 

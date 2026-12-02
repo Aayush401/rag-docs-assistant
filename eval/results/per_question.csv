@@ -1,296 +1,183 @@
-question_id,mode,hit,rank,answer,keyword_score,judge_score,judge_reason,latency_ms
-h01,retrieval:vector,True,1,,,,,15250.04
-h02,retrieval:vector,True,1,,,,,46.09
-h03,retrieval:vector,True,1,,,,,42.99
-h04,retrieval:vector,True,1,,,,,44.26
-h05,retrieval:vector,True,1,,,,,41.59
-h06,retrieval:vector,True,1,,,,,46.03
-h07,retrieval:vector,True,1,,,,,49.74
-h08,retrieval:vector,True,1,,,,,48.51
-h09,retrieval:vector,True,1,,,,,44.82
-h10,retrieval:vector,True,1,,,,,50.86
-h11,retrieval:vector,True,1,,,,,42.87
-h12,retrieval:vector,True,1,,,,,44.54
-c01,retrieval:vector,True,4,,,,,40.83
-c02,retrieval:vector,True,1,,,,,38.58
-c03,retrieval:vector,True,1,,,,,41.03
-c04,retrieval:vector,True,2,,,,,42.52
-c05,retrieval:vector,True,1,,,,,43.32
-c06,retrieval:vector,True,1,,,,,44.03
-c07,retrieval:vector,True,3,,,,,57.39
-c08,retrieval:vector,True,1,,,,,37.66
-c09,retrieval:vector,False,,,,,,42.28
-c10,retrieval:vector,True,1,,,,,46.71
-c11,retrieval:vector,True,1,,,,,48.84
-a01,retrieval:vector,True,1,,,,,46.66
-a02,retrieval:vector,True,1,,,,,46.23
-a03,retrieval:vector,True,1,,,,,42.69
-a04,retrieval:vector,True,1,,,,,45.38
-a05,retrieval:vector,True,1,,,,,42.47
-a06,retrieval:vector,True,2,,,,,44.11
-a07,retrieval:vector,True,2,,,,,39.27
-a08,retrieval:vector,True,2,,,,,46.13
-a09,retrieval:vector,True,1,,,,,46.13
-a10,retrieval:vector,True,2,,,,,35.3
-a11,retrieval:vector,False,6,,,,,44.24
-h01,retrieval:bm25,True,1,,,,,4.45
-h02,retrieval:bm25,True,1,,,,,5.2
-h03,retrieval:bm25,True,1,,,,,4.75
-h04,retrieval:bm25,True,1,,,,,4.33
-h05,retrieval:bm25,True,1,,,,,3.46
-h06,retrieval:bm25,True,1,,,,,3.08
-h07,retrieval:bm25,True,1,,,,,3.55
-h08,retrieval:bm25,True,1,,,,,3.58
-h09,retrieval:bm25,True,1,,,,,3.11
-h10,retrieval:bm25,True,1,,,,,2.45
-h11,retrieval:bm25,True,1,,,,,2.96
-h12,retrieval:bm25,True,1,,,,,3.35
-c01,retrieval:bm25,True,1,,,,,2.42
-c02,retrieval:bm25,True,1,,,,,2.41
-c03,retrieval:bm25,True,2,,,,,2.01
-c04,retrieval:bm25,True,2,,,,,1.97
-c05,retrieval:bm25,True,1,,,,,1.52
-c06,retrieval:bm25,True,1,,,,,2.15
-c07,retrieval:bm25,True,1,,,,,3.57
-c08,retrieval:bm25,True,1,,,,,2.04
-c09,retrieval:bm25,True,2,,,,,2.39
-c10,retrieval:bm25,True,1,,,,,2.57
-c11,retrieval:bm25,True,1,,,,,4.6
-a01,retrieval:bm25,False,,,,,,3.38
-a02,retrieval:bm25,True,1,,,,,2.97
-a03,retrieval:bm25,True,1,,,,,2.44
-a04,retrieval:bm25,True,2,,,,,2.93
-a05,retrieval:bm25,True,1,,,,,2.7
-a06,retrieval:bm25,True,1,,,,,2.54
-a07,retrieval:bm25,False,6,,,,,3.81
-a08,retrieval:bm25,True,1,,,,,3.55
-a09,retrieval:bm25,True,1,,,,,2.71
-a10,retrieval:bm25,True,1,,,,,3.13
-a11,retrieval:bm25,True,1,,,,,3.1
-h01,retrieval:hybrid,True,1,,,,,38.51
-h02,retrieval:hybrid,True,1,,,,,51.33
-h03,retrieval:hybrid,True,1,,,,,46.26
-h04,retrieval:hybrid,True,1,,,,,46.65
-h05,retrieval:hybrid,True,1,,,,,47.96
-h06,retrieval:hybrid,True,1,,,,,47.56
-h07,retrieval:hybrid,True,1,,,,,46.8
-h08,retrieval:hybrid,True,1,,,,,52.97
-h09,retrieval:hybrid,True,1,,,,,52.54
-h10,retrieval:hybrid,True,1,,,,,49.22
-h11,retrieval:hybrid,True,1,,,,,47.21
-h12,retrieval:hybrid,True,1,,,,,48.14
-c01,retrieval:hybrid,True,2,,,,,52.03
-c02,retrieval:hybrid,True,1,,,,,44.91
-c03,retrieval:hybrid,True,1,,,,,41.64
-c04,retrieval:hybrid,True,3,,,,,44.84
-c05,retrieval:hybrid,True,1,,,,,44.81
-c06,retrieval:hybrid,True,1,,,,,45.35
-c07,retrieval:hybrid,True,1,,,,,45.61
-c08,retrieval:hybrid,True,1,,,,,40.14
-c09,retrieval:hybrid,False,6,,,,,38.94
-c10,retrieval:hybrid,True,1,,,,,54.52
-c11,retrieval:hybrid,True,1,,,,,53.59
-a01,retrieval:hybrid,False,6,,,,,50.99
-a02,retrieval:hybrid,True,1,,,,,46.65
-a03,retrieval:hybrid,True,1,,,,,46.84
-a04,retrieval:hybrid,True,1,,,,,54.16
-a05,retrieval:hybrid,True,1,,,,,47.27
-a06,retrieval:hybrid,True,1,,,,,45.78
-a07,retrieval:hybrid,True,2,,,,,51.27
-a08,retrieval:hybrid,True,1,,,,,51.98
-a09,retrieval:hybrid,True,1,,,,,46.83
-a10,retrieval:hybrid,True,1,,,,,48.3
-a11,retrieval:hybrid,True,2,,,,,45.97
-h01,retrieval:hybrid_rerank,True,1,,,,,3198.01
-h02,retrieval:hybrid_rerank,True,1,,,,,1279.45
-h03,retrieval:hybrid_rerank,True,1,,,,,1330.69
-h04,retrieval:hybrid_rerank,True,1,,,,,1210.47
-h05,retrieval:hybrid_rerank,True,1,,,,,1479.98
-h06,retrieval:hybrid_rerank,True,1,,,,,1087.37
-h07,retrieval:hybrid_rerank,True,1,,,,,1401.2
-h08,retrieval:hybrid_rerank,True,1,,,,,1583.56
-h09,retrieval:hybrid_rerank,True,1,,,,,1621.43
-h10,retrieval:hybrid_rerank,True,1,,,,,1155.3
-h11,retrieval:hybrid_rerank,True,1,,,,,1109.17
-h12,retrieval:hybrid_rerank,True,1,,,,,1001.04
-c01,retrieval:hybrid_rerank,True,3,,,,,3014.15
-c02,retrieval:hybrid_rerank,True,1,,,,,1097.07
-c03,retrieval:hybrid_rerank,True,1,,,,,2996.59
-c04,retrieval:hybrid_rerank,True,1,,,,,930.5
-c05,retrieval:hybrid_rerank,True,1,,,,,1123.46
-c06,retrieval:hybrid_rerank,True,1,,,,,3329.82
-c07,retrieval:hybrid_rerank,True,1,,,,,1544.74
-c08,retrieval:hybrid_rerank,True,1,,,,,1138.23
-c09,retrieval:hybrid_rerank,True,3,,,,,3573.64
-c10,retrieval:hybrid_rerank,True,1,,,,,1041.69
-c11,retrieval:hybrid_rerank,True,1,,,,,1127.38
-a01,retrieval:hybrid_rerank,True,1,,,,,937.77
-a02,retrieval:hybrid_rerank,True,1,,,,,882.13
-a03,retrieval:hybrid_rerank,True,1,,,,,917.75
-a04,retrieval:hybrid_rerank,True,1,,,,,1034.77
-a05,retrieval:hybrid_rerank,True,1,,,,,817.09
-a06,retrieval:hybrid_rerank,True,2,,,,,809.13
-a07,retrieval:hybrid_rerank,True,1,,,,,1172.1
-a08,retrieval:hybrid_rerank,True,1,,,,,1086.34
-a09,retrieval:hybrid_rerank,True,1,,,,,1021.39
-a10,retrieval:hybrid_rerank,True,1,,,,,1102.83
-a11,retrieval:hybrid_rerank,True,1,,,,,1170.13
-h01,rag:hybrid,True,,Full-time employees receive 24 days of paid annual vacation each calendar year【2】.,1.0,5,"Candidate correctly states the 24 days per year, matching the reference; extra accrual detail not required.",1410.08
-h02,rag:hybrid,True,,You may carry over **up to 5 unused vacation days** into the first quarter of the next year. Any unused vacation days **beyond those 5 days expire on March 31** of the following year. [1],0.5,5,"Candidate answer exactly matches the reference answer, correctly stating the 5‑day carry‑over limit and the March 31 expiry for any excess days.",1172.06
-h03,rag:hybrid,True,,Employees receive 12 paid sick days per year and 11 paid public holidays per year [1].,1.0,5,Exact match with reference answer; includes both numbers correctly.,827.51
-h04,rag:hybrid,True,,"Full‑time employees who have completed at least six months of continuous service are eligible for paid parental leave. The leave provides **16 weeks of fully paid time off** after the birth, adoption, or foster placement of a child【1】.",0.5,5,"Candidate matches reference exactly on eligibility and duration, and adds harmless extra detail.",1752.93
-h05,rag:hybrid,True,,Bereavement leave allows up to **5 paid days** for the death of an immediate family member and **3 paid days** for the death of an extended family member【1】.,1.0,5,Candidate answer exactly matches the reference answer with correct numbers and details.,2771.84
-h06,rag:hybrid,True,,You must submit the request in the HR portal at least 10 business days before the start of the leave【1】.,0.0,5,"Candidate answer exactly matches the reference answer, providing the same requirement and timeframe.",1271.88
-h07,rag:hybrid,True,,"You are expected to be on‑site on **Tuesdays and Wednesdays** (with the other weekdays available for remote work).  
-The **core collaboration hours** are **10:00 AM – 3:00 PM** in your team’s primary time zone, during which you should be reachable on Slack and available for meetings【1】.",1.0,5,"The answer correctly states the on‑site days (Tuesday and Wednesday) and the core collaboration hours (10 AM–3 PM) matching the reference, with no errors.",1477.33
-h08,rag:hybrid,True,,"A new full‑time hire receives a one‑time home‑office setup stipend of **$1,000** and also gets a **monthly remote‑connectivity allowance of $75** to help cover high‑speed internet costs【1】.",1.0,5,"Candidate answer exactly matches the reference, providing the correct one-time stipend and monthly allowance.",4550.79
-h09,rag:hybrid,True,,"You may work from an international location for up to 20 business days per calendar year, and you must obtain written approval from your manager and People Operations at least 15 business days before you depart. [2]",1.0,5,"Candidate answer exactly matches reference, providing correct limits and approval timing.",1341.59
-h10,rag:hybrid,True,,"Expense receipts must be uploaded to the finance portal within **30 calendar days of the transaction date**. If a claim is submitted after that 30‑day window, it **requires VP‑level approval** before it can be processed【1†L1-L3】【5†L1-L2】.",1.0,5,"Candidate answer exactly matches the reference, providing the correct deadline and the consequence for late submission.",1336.08
-h11,rag:hybrid,True,,"The standard nightly hotel limit is **$220 per night** (before taxes). In designated high‑cost cities—such as San Francisco, New York, or London—the limit is increased to **$280 per night**【1】.",1.0,5,"Candidate answer matches reference exactly, providing both standard and high-cost city limits.",1441.87
-h12,rag:hybrid,True,,"The allowed two‑factor authentication methods are a hardware security key or an authenticator app (SMS‑based verification is not permitted) [1].  
-Passwords must be at least 16 characters long [1].",1.0,5,"Candidate answer exactly matches the reference answer, covering both allowed 2FA methods and the minimum password length.",1035.73
-c01,rag:hybrid,True,,"The six CSF 2.0 Core Functions are:
+question_id,mode,hit,rank,answer,keyword_score,judge_score,judge_reason,latency_ms,retrieval_ms,llm_ms,judge_ms,provider_used,model_used,number_of_llm_attempts,fallback_to_gemini,truncated,finish_reason,cited
+h01,retrieval:vector,True,1,,,,,34.58,34.58,,,,,,,,,
+h02,retrieval:vector,True,1,,,,,38.67,38.67,,,,,,,,,
+h03,retrieval:vector,True,1,,,,,33.86,33.86,,,,,,,,,
+h04,retrieval:vector,True,1,,,,,34.47,34.47,,,,,,,,,
+h05,retrieval:vector,True,1,,,,,46.05,46.05,,,,,,,,,
+h06,retrieval:vector,True,1,,,,,38.22,38.22,,,,,,,,,
+h07,retrieval:vector,True,1,,,,,39.45,39.45,,,,,,,,,
+h08,retrieval:vector,True,1,,,,,41.19,41.19,,,,,,,,,
+h09,retrieval:vector,True,1,,,,,38.34,38.34,,,,,,,,,
+h10,retrieval:vector,True,1,,,,,41.57,41.57,,,,,,,,,
+h11,retrieval:vector,True,1,,,,,40.69,40.69,,,,,,,,,
+h12,retrieval:vector,True,1,,,,,39.58,39.58,,,,,,,,,
+c01,retrieval:vector,True,4,,,,,38.76,38.76,,,,,,,,,
+c02,retrieval:vector,True,1,,,,,41.52,41.52,,,,,,,,,
+c03,retrieval:vector,True,1,,,,,37.98,37.98,,,,,,,,,
+c04,retrieval:vector,True,2,,,,,37.52,37.52,,,,,,,,,
+c05,retrieval:vector,True,1,,,,,36.43,36.43,,,,,,,,,
+c06,retrieval:vector,True,1,,,,,46.26,46.26,,,,,,,,,
+c07,retrieval:vector,True,3,,,,,57.01,57.01,,,,,,,,,
+c08,retrieval:vector,True,1,,,,,52.66,52.66,,,,,,,,,
+c09,retrieval:vector,False,,,,,,66.9,66.9,,,,,,,,,
+c10,retrieval:vector,True,1,,,,,49.91,49.91,,,,,,,,,
+c11,retrieval:vector,True,1,,,,,44.86,44.86,,,,,,,,,
+a01,retrieval:vector,True,1,,,,,39.42,39.42,,,,,,,,,
+a02,retrieval:vector,True,1,,,,,39.64,39.64,,,,,,,,,
+a03,retrieval:vector,True,1,,,,,42.86,42.86,,,,,,,,,
+a04,retrieval:vector,True,1,,,,,47.91,47.91,,,,,,,,,
+a05,retrieval:vector,True,1,,,,,43.42,43.42,,,,,,,,,
+a06,retrieval:vector,True,2,,,,,40.28,40.28,,,,,,,,,
+a07,retrieval:vector,True,2,,,,,40.76,40.76,,,,,,,,,
+a08,retrieval:vector,True,2,,,,,45.33,45.33,,,,,,,,,
+a09,retrieval:vector,True,1,,,,,42.89,42.89,,,,,,,,,
+a10,retrieval:vector,True,2,,,,,47.04,47.04,,,,,,,,,
+a11,retrieval:vector,False,6,,,,,48.57,48.57,,,,,,,,,
+h01,retrieval:bm25,True,1,,,,,3.22,3.22,,,,,,,,,
+h02,retrieval:bm25,True,1,,,,,3.57,3.57,,,,,,,,,
+h03,retrieval:bm25,True,1,,,,,2.36,2.36,,,,,,,,,
+h04,retrieval:bm25,True,1,,,,,2.64,2.64,,,,,,,,,
+h05,retrieval:bm25,True,1,,,,,5.51,5.51,,,,,,,,,
+h06,retrieval:bm25,True,1,,,,,3.52,3.52,,,,,,,,,
+h07,retrieval:bm25,True,1,,,,,3.06,3.06,,,,,,,,,
+h08,retrieval:bm25,True,1,,,,,4.05,4.05,,,,,,,,,
+h09,retrieval:bm25,True,1,,,,,5.75,5.75,,,,,,,,,
+h10,retrieval:bm25,True,1,,,,,4.45,4.45,,,,,,,,,
+h11,retrieval:bm25,True,1,,,,,2.62,2.62,,,,,,,,,
+h12,retrieval:bm25,True,1,,,,,2.48,2.48,,,,,,,,,
+c01,retrieval:bm25,True,1,,,,,2.16,2.16,,,,,,,,,
+c02,retrieval:bm25,True,1,,,,,4.67,4.67,,,,,,,,,
+c03,retrieval:bm25,True,2,,,,,3.0,3.0,,,,,,,,,
+c04,retrieval:bm25,True,2,,,,,2.07,2.07,,,,,,,,,
+c05,retrieval:bm25,True,1,,,,,1.55,1.55,,,,,,,,,
+c06,retrieval:bm25,True,1,,,,,2.17,2.17,,,,,,,,,
+c07,retrieval:bm25,True,1,,,,,2.7,2.7,,,,,,,,,
+c08,retrieval:bm25,True,1,,,,,3.48,3.48,,,,,,,,,
+c09,retrieval:bm25,True,2,,,,,4.57,4.57,,,,,,,,,
+c10,retrieval:bm25,True,1,,,,,3.6,3.6,,,,,,,,,
+c11,retrieval:bm25,True,1,,,,,3.24,3.24,,,,,,,,,
+a01,retrieval:bm25,False,,,,,,2.04,2.04,,,,,,,,,
+a02,retrieval:bm25,True,1,,,,,5.58,5.58,,,,,,,,,
+a03,retrieval:bm25,True,1,,,,,3.4,3.4,,,,,,,,,
+a04,retrieval:bm25,True,2,,,,,2.73,2.73,,,,,,,,,
+a05,retrieval:bm25,True,1,,,,,2.57,2.57,,,,,,,,,
+a06,retrieval:bm25,True,1,,,,,2.56,2.56,,,,,,,,,
+a07,retrieval:bm25,False,6,,,,,5.52,5.52,,,,,,,,,
+a08,retrieval:bm25,True,1,,,,,4.44,4.44,,,,,,,,,
+a09,retrieval:bm25,True,1,,,,,2.07,2.07,,,,,,,,,
+a10,retrieval:bm25,True,1,,,,,2.77,2.77,,,,,,,,,
+a11,retrieval:bm25,True,1,,,,,3.85,3.85,,,,,,,,,
+h01,retrieval:hybrid,True,1,,,,,44.39,44.39,,,,,,,,,
+h02,retrieval:hybrid,True,1,,,,,52.54,52.54,,,,,,,,,
+h03,retrieval:hybrid,True,1,,,,,61.44,61.44,,,,,,,,,
+h04,retrieval:hybrid,True,1,,,,,61.19,61.19,,,,,,,,,
+h05,retrieval:hybrid,True,1,,,,,46.65,46.65,,,,,,,,,
+h06,retrieval:hybrid,True,1,,,,,47.64,47.64,,,,,,,,,
+h07,retrieval:hybrid,True,1,,,,,45.95,45.95,,,,,,,,,
+h08,retrieval:hybrid,True,1,,,,,49.81,49.81,,,,,,,,,
+h09,retrieval:hybrid,True,1,,,,,52.52,52.52,,,,,,,,,
+h10,retrieval:hybrid,True,1,,,,,58.29,58.29,,,,,,,,,
+h11,retrieval:hybrid,True,1,,,,,57.69,57.69,,,,,,,,,
+h12,retrieval:hybrid,True,1,,,,,49.86,49.86,,,,,,,,,
+c01,retrieval:hybrid,True,2,,,,,47.85,47.85,,,,,,,,,
+c02,retrieval:hybrid,True,1,,,,,46.31,46.31,,,,,,,,,
+c03,retrieval:hybrid,True,1,,,,,40.28,40.28,,,,,,,,,
+c04,retrieval:hybrid,True,3,,,,,39.41,39.41,,,,,,,,,
+c05,retrieval:hybrid,True,1,,,,,35.51,35.51,,,,,,,,,
+c06,retrieval:hybrid,True,1,,,,,47.07,47.07,,,,,,,,,
+c07,retrieval:hybrid,True,1,,,,,48.01,48.01,,,,,,,,,
+c08,retrieval:hybrid,True,1,,,,,45.93,45.93,,,,,,,,,
+c09,retrieval:hybrid,False,6,,,,,46.86,46.86,,,,,,,,,
+c10,retrieval:hybrid,True,1,,,,,44.06,44.06,,,,,,,,,
+c11,retrieval:hybrid,True,1,,,,,44.54,44.54,,,,,,,,,
+a01,retrieval:hybrid,False,6,,,,,47.02,47.02,,,,,,,,,
+a02,retrieval:hybrid,True,1,,,,,41.65,41.65,,,,,,,,,
+a03,retrieval:hybrid,True,1,,,,,40.63,40.63,,,,,,,,,
+a04,retrieval:hybrid,True,1,,,,,42.38,42.38,,,,,,,,,
+a05,retrieval:hybrid,True,1,,,,,47.28,47.28,,,,,,,,,
+a06,retrieval:hybrid,True,1,,,,,49.26,49.26,,,,,,,,,
+a07,retrieval:hybrid,True,2,,,,,45.87,45.87,,,,,,,,,
+a08,retrieval:hybrid,True,1,,,,,45.76,45.76,,,,,,,,,
+a09,retrieval:hybrid,True,1,,,,,43.04,43.04,,,,,,,,,
+a10,retrieval:hybrid,True,1,,,,,39.72,39.72,,,,,,,,,
+a11,retrieval:hybrid,True,2,,,,,42.04,42.04,,,,,,,,,
+h01,retrieval:hybrid_rerank,True,1,,,,,1234.65,1234.65,,,,,,,,,
+h02,retrieval:hybrid_rerank,True,1,,,,,1191.26,1191.26,,,,,,,,,
+h03,retrieval:hybrid_rerank,True,1,,,,,1072.32,1072.32,,,,,,,,,
+h04,retrieval:hybrid_rerank,True,1,,,,,1148.33,1148.33,,,,,,,,,
+h05,retrieval:hybrid_rerank,True,1,,,,,1098.1,1098.1,,,,,,,,,
+h06,retrieval:hybrid_rerank,True,1,,,,,1078.63,1078.63,,,,,,,,,
+h07,retrieval:hybrid_rerank,True,1,,,,,1233.09,1233.09,,,,,,,,,
+h08,retrieval:hybrid_rerank,True,1,,,,,1143.36,1143.36,,,,,,,,,
+h09,retrieval:hybrid_rerank,True,1,,,,,1121.45,1121.45,,,,,,,,,
+h10,retrieval:hybrid_rerank,True,1,,,,,1226.13,1226.13,,,,,,,,,
+h11,retrieval:hybrid_rerank,True,1,,,,,1526.99,1526.99,,,,,,,,,
+h12,retrieval:hybrid_rerank,True,1,,,,,1228.21,1228.21,,,,,,,,,
+c01,retrieval:hybrid_rerank,True,3,,,,,3931.49,3931.49,,,,,,,,,
+c02,retrieval:hybrid_rerank,True,1,,,,,1214.52,1214.52,,,,,,,,,
+c03,retrieval:hybrid_rerank,True,1,,,,,3356.1,3356.1,,,,,,,,,
+c04,retrieval:hybrid_rerank,True,1,,,,,1000.3,1000.3,,,,,,,,,
+c05,retrieval:hybrid_rerank,True,1,,,,,995.31,995.31,,,,,,,,,
+c06,retrieval:hybrid_rerank,True,1,,,,,3690.37,3690.37,,,,,,,,,
+c07,retrieval:hybrid_rerank,True,1,,,,,1238.38,1238.38,,,,,,,,,
+c08,retrieval:hybrid_rerank,True,1,,,,,1100.01,1100.01,,,,,,,,,
+c09,retrieval:hybrid_rerank,True,3,,,,,3600.07,3600.07,,,,,,,,,
+c10,retrieval:hybrid_rerank,True,1,,,,,1215.44,1215.44,,,,,,,,,
+c11,retrieval:hybrid_rerank,True,1,,,,,1203.05,1203.05,,,,,,,,,
+a01,retrieval:hybrid_rerank,True,1,,,,,998.66,998.66,,,,,,,,,
+a02,retrieval:hybrid_rerank,True,1,,,,,989.67,989.67,,,,,,,,,
+a03,retrieval:hybrid_rerank,True,1,,,,,986.97,986.97,,,,,,,,,
+a04,retrieval:hybrid_rerank,True,1,,,,,1161.64,1161.64,,,,,,,,,
+a05,retrieval:hybrid_rerank,True,1,,,,,1037.49,1037.49,,,,,,,,,
+a06,retrieval:hybrid_rerank,True,2,,,,,943.87,943.87,,,,,,,,,
+a07,retrieval:hybrid_rerank,True,1,,,,,1104.7,1104.7,,,,,,,,,
+a08,retrieval:hybrid_rerank,True,1,,,,,1043.52,1043.52,,,,,,,,,
+a09,retrieval:hybrid_rerank,True,1,,,,,991.57,991.57,,,,,,,,,
+a10,retrieval:hybrid_rerank,True,1,,,,,1003.55,1003.55,,,,,,,,,
+a11,retrieval:hybrid_rerank,True,1,,,,,1003.37,1003.37,,,,,,,,,
+h01,rag:hybrid,True,,Full‑time employees receive 24 days of paid annual vacation per calendar year [2].,1.0,4,"Correctly states 24 days, but omits the accrual detail of 2 days per month.",1368.66,51.66,1316.92,778.21,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h02,rag:hybrid,True,,"You may carry over a maximum of 5 unused vacation days into the first quarter of the next year, and any vacation days beyond those 5 expire on March 31 of the following year [1][2].",1.0,5,"Candidate includes both key facts: max 5 days can be carried into Q1 and any beyond 5 expire on March 31, matching the reference exactly.",922.28,46.25,875.92,1050.7,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h03,rag:hybrid,True,,Employees receive 12 paid sick days per year and 11 paid public holidays per year [1].,1.0,5,Candidate answer exactly matches the reference answer with all facts present and no contradictions.,533.42,55.98,477.29,650.59,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h04,rag:hybrid,True,,"Full‑time employees who have completed at least six months of continuous service are eligible for paid parental leave, which provides 16 weeks of fully paid time off after the birth, adoption, or foster placement of a child [1].",0.5,5,"Candidate includes all reference facts (full-time, 6 months continuous service, 16 weeks fully paid) and adds no contradictory information.",850.82,75.13,775.62,811.7,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h05,rag:hybrid,True,,Bereavement leave provides up to 5 paid days for the death of an immediate family member and up to 3 paid days for the death of an extended family member【1】.,1.0,5,Candidate includes both facts exactly as reference with no contradictions.,1140.74,84.89,1055.74,707.82,groq,openai/gpt-oss-120b,1,False,False,stop,False
+h06,rag:hybrid,True,,Requests for planned leave of three or more consecutive days must be submitted in the HR portal at least 10 business days in advance【1】.,1.0,5,"Candidate answer includes all facts from reference and matches wording, no contradictions.",633.68,39.82,593.74,534.9,groq,openai/gpt-oss-120b,1,False,False,stop,False
+h07,rag:hybrid,True,,"You are expected to work on‑site on Tuesdays and Wednesdays [1].  
+Core collaboration hours are from 10:00 AM to 3:00 PM in your team’s primary time zone, during which you should be reachable on Slack and available for meetings [1][2].",1.0,5,"Candidate includes both on-site days (Tuesday, Wednesday) and core collaboration hours (10 AM‑3 PM) matching reference; extra details do not contradict.",1151.88,36.9,1114.92,924.96,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h08,rag:hybrid,True,,"A new full‑time hire receives a one‑time home‑office setup stipend of **$1,000** and also gets a **monthly remote‑connectivity allowance of $75** to help cover high‑speed internet costs [1].",1.0,5,"Candidate includes both the $1,000 one-time stipend and the $75 monthly allowance exactly as in reference, with no contradictions.",877.39,76.45,800.8,748.1,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h09,rag:hybrid,True,,"Employees may work from an international location outside their country of residence for up to 20 business days per calendar year, and they must obtain written approval from their manager and People Operations at least 15 business days before departure [2].",1.0,5,"Candidate includes both the 20 business days limit and the 15 business days prior written approval requirement, matching reference exactly.",702.75,65.52,637.17,591.54,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h10,rag:hybrid,True,,"Expense receipts must be uploaded to the finance portal within 30 calendar days of the transaction date [1][5]. If a claim is submitted after that 30‑day window, it requires VP‑level approval before it can be processed [1][5].",1.0,5,Candidate includes all facts from reference and adds no contradictory information.,1012.95,35.31,977.57,817.89,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h11,rag:hybrid,True,,"The standard nightly hotel limit while traveling is $220 per night (based on the standard room rate before taxes) [1]. In designated high‑cost cities—such as San Francisco, New York, or London—the limit is increased to $280 per night [1].",1.0,5,Candidate includes all facts from reference and matches exactly without contradictions.,821.31,48.26,772.82,579.22,groq,openai/gpt-oss-120b,1,False,False,stop,True
+h12,rag:hybrid,True,,"Two‑factor authentication must be done with a hardware security key or an authenticator app; SMS‑based verification is not permitted [1].  
+Passwords must be at least 16 characters long [1].",1.0,5,Candidate includes both required facts exactly and adds no contradictory information.,657.85,78.36,579.42,787.74,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c01,rag:hybrid,True,,"The CSF 2.0 Core is organized into six Functions: Govern, Identify, Protect, Detect, Respond, and Recover [2][4].",1.0,5,Candidate lists all six functions exactly as in reference with no contradictions.,668.0,49.7,618.16,776.08,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c02,rag:hybrid,True,,Govern is placed in the middle of the CSF Functions wheel because it informs how an organization will implement the other five Functions [1][3].,1.0,5,Candidate repeats the exact fact from the reference with no contradictions.,882.49,71.65,810.66,475.16,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c03,rag:hybrid,True,,"The four CSF Tiers, from lowest to highest, are: Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4) [1].",1.0,5,Candidate answer exactly matches the reference answer with all four tiers listed correctly and no contradictions.,651.38,70.56,580.77,562.13,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c04,rag:hybrid,True,,"A Current Profile describes the organization’s present state—it specifies the core outcomes that are currently being achieved (or attempted) and characterizes how fully each outcome is being met [3]. In contrast, a Target Profile defines the desired future state—it specifies the outcomes the organization wants to achieve and has prioritized to meet its risk‑management objectives, taking into account anticipated changes such as new requirements, technologies, or threat trends [3][1].",1.0,5,"Candidate includes all reference facts about current and target profiles and adds non‑contradictory detail, so it fully matches the reference.",949.03,43.06,905.89,1055.02,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c05,rag:hybrid,True,,"A Community Profile is a baseline of CSF outcomes that is created and published to address shared interests and goals among a number of organizations [1]. It is typically developed for a particular sector, subsector, technology, threat type, or other use case and can be used by an organization as the basis for its own Target Profile [2].",1.0,5,Candidate includes all reference facts accurately and adds no contradictory information.,1188.03,71.54,1116.39,961.43,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c06,rag:hybrid,True,,I could not find this in the provided documents.,0.0,1,"Candidate provides no steps and contradicts reference, offering no correct information.",1655.03,70.33,1584.45,667.8,groq,openai/gpt-oss-120b,1,False,False,stop,
+c07,rag:hybrid,True,,"The CSF Core is not limited to traditional IT; it applies to all ICT, including artificial‑intelligence systems, as well as cloud, mobile, IoT, and OT environments【1】.",0.6667,5,"Candidate includes all elements from reference (IT, IoT, OT, cloud, mobile, AI) and adds no contradictory information.",689.99,39.54,650.38,602.98,groq,openai/gpt-oss-120b,1,False,False,stop,False
+c08,rag:hybrid,True,,"No. While cybersecurity incidents can create privacy risks, privacy risks can also arise through means unrelated to cybersecurity incidents [1].",0.5,5,"Candidate includes the core statement that privacy risks can arise unrelated to cybersecurity incidents, matching reference; no contradictions.",572.04,69.08,502.82,872.26,groq,openai/gpt-oss-120b,1,False,False,stop,True
+c09,rag:hybrid,False,,I could not find this in the provided documents.,0.0,1,"Candidate answer does not provide the correct CSF subcategory (PR.DS-11) and states inability to find it, contradicting the reference.",950.18,43.67,906.42,767.07,groq,openai/gpt-oss-120b,1,False,False,stop,
+c10,rag:hybrid,True,,"According to the Cybersecurity Framework, an organization may handle negative risks by mitigating, transferring, avoiding, or accepting them [1].",1.0,5,"Candidate answer includes all four ways (mitigating, transferring, avoiding, accepting) exactly as reference, no contradictions.",6914.38,54.28,6860.03,486.74,gemini,gemini-2.5-flash,4,True,False,STOP,True
+c11,rag:hybrid,True,,The Category identifier for cybersecurity supply chain risk management in the CSF Core is [GV.SC] [1].,1.0,5,Candidate correctly provides the exact identifier GV.SC and matches reference; no contradictions.,9119.09,58.54,9060.49,656.21,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a01,rag:hybrid,False,,I could not find this in the provided documents.,0.0,1,The candidate failed to provide the answer found in the reference text.,6743.55,46.11,6697.38,4876.06,gemini,gemini-2.5-flash,4,True,False,STOP,
+a02,rag:hybrid,True,,"The four functions that make up the AI RMF Core are GOVERN, MAP, MEASURE, and MANAGE [1][2].",1.0,5,Candidate lists all four functions exactly as in reference with no contradictions.,4140.44,85.05,4055.29,46802.32,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a03,rag:hybrid,True,,"The framework states that trustworthy AI systems should have the following characteristics: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed [1].",1.0,5,The candidate answer accurately and completely matches all the characteristics mentioned in the reference answer.,4932.83,45.99,4886.79,4766.96,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a04,rag:hybrid,True,,Valid & Reliable is described as a necessary condition of trustworthiness and the base for other trustworthiness characteristics [1][3].,1.0,5,"The candidate answer accurately captures the reference answer, identifying 'Valid & Reliable' as the necessary condition and base for trustworthiness.",6190.38,63.24,6126.93,5186.48,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a05,rag:hybrid,True,,"NIST has identified three major categories of AI bias: systemic, computational and statistical, and human-cognitive [1].",1.0,5,The candidate answer accurately includes all three major categories of AI bias identified by NIST as stated in the reference answer.,4198.16,42.06,4155.96,4957.39,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a06,rag:hybrid,True,,"Transparency, explainability, and interpretability are distinct characteristics that differ in the questions they answer:
 
-- **Govern**
-- **Identify**
-- **Protect**
-- **Detect**
-- **Respond**
-- **Recover**【2†L1-L4】【4†L1-L3】",1.0,5,The candidate answer correctly lists all six CSF 2.0 Core Functions matching the reference answer.,1389.88
-c02,rag:hybrid,True,,"Govern is placed in the middle of the CSF Functions wheel because it informs how an organization will implement the other five Functions — it provides the overarching strategy, expectations, and policy that guide the execution of Identify, Protect, Detect, Respond, and Recover [1][3].",1.0,5,"Candidate answer matches reference exactly, correctly stating that Govern informs implementation of the other five functions, with appropriate elaboration.",1330.86
-c03,rag:hybrid,True,,"The four CSF Tiers, from lowest to highest, are:
-
-1. **Partial** (Tier 1)  
-2. **Risk Informed** (Tier 2)  
-3. **Repeatable** (Tier 3)  
-4. **Adaptive** (Tier 4)  
-
-[1]",1.0,5,"The candidate answer exactly matches the reference answer, listing all four CSF Tiers in correct order.",1148.98
-c04,rag:hybrid,True,,"A Current Profile describes the **present** condition – the outcomes an organization is actually achieving (or trying to achieve) and how well those outcomes are being met. A Target Profile describes the **desired future** condition – the outcomes the organization wants to achieve and has prioritized to meet its risk‑management objectives. In short, the Current Profile captures “what is now,” while the Target Profile captures “what should be”【1†L1-L4】【3†L1-L4】【5†L1-L3】.",1.0,5,"The answer accurately restates the distinction: Current Profile = present outcomes and extent; Target Profile = desired, prioritized outcomes. It matches the reference and adds no incorrect information.",1420.69
-c05,rag:hybrid,True,,"A Community Profile is a baseline of CSF outcomes that is created and published to address shared interests and goals among a number of organizations. It is typically developed for a particular sector, subsector, technology, threat type, or other use case, and an organization can use a Community Profile as the basis for its own Target Profile【1†L1-L4】【2†L1-L4】",1.0,5,"Candidate answer fully matches the reference, covering all key points without errors.",1265.11
-c06,rag:hybrid,True,,"The five steps for creating and using a CSF Organizational Profile are:
-
-1. **Define the scope and select the CSF outcomes to be addressed** – the overall process is illustrated in the “Steps for creating and using a CSF Organizational Profile” figure. [1]  
-2. **Gather the information needed to prepare the Organizational Profile** – collect policies, risk‑management priorities, resources, enterprise risk profiles, BIA registers, cybersecurity requirements, standards, practices, tools, and work‑role details. [2]  
-3. **Create the Organizational Profile** – decide what information the profile should contain for the chosen outcomes and document it, considering the risk implications of the Current Profile for Target Profile planning. [2]  
-4. **Analyze the gaps between the Current and Target Profiles and develop an action plan** – conduct a gap analysis and produce a prioritized plan (e.g., risk register, POA&M). [4]  
-5. **Implement the action plan and update the Organizational Profile** – execute the plan (with a deadline or ongoing) and revise the profile accordingly. [4]",1.0,5,"Candidate lists the same five steps with matching content, fully aligning with the reference answer.",2265.98
-c07,rag:hybrid,True,,"The CSF Core is not limited to traditional IT; it applies to all ICT used by an organization, including newer technologies such as artificial‑intelligence systems (as well as cloud, mobile, IoT, OT, etc.)【1】.",0.6667,5,"Candidate fully matches reference, covering all ICT areas including AI, cloud, mobile, IoT, OT.",17319.3
-c08,rag:hybrid,True,,"No. While cybersecurity incidents can create privacy risks (e.g., data breaches), privacy risks can also arise from other, non‑cybersecurity‑related data processing activities [1].",0.5,5,"Candidate correctly states that privacy risks are not always caused by cybersecurity incidents and adds that they can arise from other data processing activities, matching the reference.",3252.73
-c09,rag:hybrid,False,,I could not find this in the provided documents.,0.0,1,"Candidate answer does not provide the correct subcategory; it states inability to find it, which is incorrect.",5105.6
-c10,rag:hybrid,True,,"The Framework lists four ways an organization can handle negative risks: mitigating, transferring, avoiding, or accepting them【1】.",1.0,5,"Exact match with reference answer, includes all four ways correctly.",1941.19
-c11,rag:hybrid,True,,The Category identifier for cybersecurity supply chain risk management in the CSF Core is **GV.SC**【1†L1-L2】【3†L1-L2】,1.0,5,Candidate correctly provides the exact identifier GV.SC as stated in the reference.,1320.83
-a01,rag:hybrid,False,,I could not find this in the provided documents.,0.0,1,"The candidate answer does not provide the definition and states inability to find it, which is incorrect.",3090.22
-a02,rag:hybrid,True,,"The AI RMF Core is organized around four high‑level functions: **GOVERN, MAP, MEASURE, and MANAGE**【1†L1-L4】【2†L2-L4】.",1.0,5,Exact match with reference answer; includes all four functions correctly.,3331.07
-a03,rag:hybrid,True,,"The framework lists the following characteristics of trustworthy AI systems:
-
-- Valid and reliable  
-- Safe  
-- Secure and resilient  
-- Accountable and transparent  
-- Explainable and interpretable  
-- Privacy‑enhanced  
-- Fair, with harmful bias managed  
-
-These characteristics are identified in the NIST AI RMF documentation【1】.",1.0,5,Candidate answer exactly matches all characteristics listed in the reference answer.,2359.24
-a04,rag:hybrid,True,,The trustworthiness characteristic described as a necessary condition and the base for the others is **Valid & Reliable**【1†L1-L3】【3†L9-L12】,1.0,5,Candidate answer exactly matches the reference answer.,4310.91
-a05,rag:hybrid,True,,NIST has identified three major categories of AI bias: systemic bias; computational and statistical bias; and human‑cognitive bias [1].,0.75,5,Candidate answer exactly matches the three categories listed in the reference answer.,3299.21
-a06,rag:hybrid,True,,"Transparency describes “what happened” in an AI system – it reveals the system’s structure, data, and actions so observers can see the raw behavior of the model [1][5].  
-
-Explainability explains “how” a decision was made – it provides a representation of the underlying mechanisms or processes that produced the output [1][2].  
-
-Interpretability answers “why” a decision was made – it conveys the meaning or context of the output relative to the system’s intended purpose, helping users understand its significance [1][2].",1.0,5,"The candidate answer accurately restates the reference distinctions: transparency as 'what happened', explainability as 'how' a decision was made, and interpretability as 'why' and its meaning, matching the reference.",8937.79
-a07,rag:hybrid,True,,"In the AI RMF, risk is defined as the composite measure of an event’s likelihood of occurring together with the magnitude or degree of the consequences that event would produce【2】.",0.5,5,"The candidate answer matches the reference definition exactly, using synonymous terms and covering both probability/likelihood and consequence magnitude.",14470.11
-a08,rag:hybrid,True,,"If an AI system is found to pose catastrophic risk or is already causing severe harm, the organization should halt its development, deployment, and use — and do so safely — until the risks can be adequately managed【1】.",0.0,5,"Candidate matches reference exactly, adding consistent detail about halting use while emphasizing safety and risk management.",3801.31
-a09,rag:hybrid,True,,"TEVV stands for **test, evaluation, verification, and validation**【3】.",1.0,5,Exact match with reference answer,3680.82
-a10,rag:hybrid,True,,The subcategory is **GOVERN 1.6** – “Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.”【1】,0.5,5,"Exact match with reference, includes correct subcategory and description.",2057.34
-a11,rag:hybrid,True,,"The subcategory is **MEASURE 2.11**, which calls for evaluating fairness and bias and documenting the results【2】.",0.0,5,Candidate correctly identifies MEASURE 2.11 and matches the reference description.,4243.0
-u01,rag:hybrid,,,I could not find this in the provided documents.,,,,1181.69
-u02,rag:hybrid,,,I could not find this in the provided documents.,,,,2130.88
-u03,rag:hybrid,,,I could not find this in the provided documents.,,,,3088.56
-u04,rag:hybrid,,,I could not find this in the provided documents.,,,,6303.45
-u05,rag:hybrid,,,I could not find this in the provided documents.,,,,1300.33
-u06,rag:hybrid,,,I could not find this in the provided documents.,,,,7490.97
-h01,rag:hybrid_rerank,True,,Full-time employees receive **24 days of paid annual vacation per calendar year**【2】.,1.0,5,"Candidate correctly states the 24 days per year, matching the reference; extra accrual detail not required for the question.",7850.18
-h02,rag:hybrid_rerank,True,,You may carry over **up to 5 unused vacation days** into the first quarter of the next year. Any vacation days beyond those 5 **expire on March 31** of that year. [1][2],0.5,5,"Candidate answer exactly matches the reference answer, providing the same rollover limit and expiration date.",2260.64
-h03,rag:hybrid_rerank,True,,Employees receive **12 paid sick days per year** and **11 paid public holidays per year** [1].,1.0,5,"The candidate answer exactly matches the reference answer, providing the correct numbers for both paid sick days and public holidays.",3274.06
-h04,rag:hybrid_rerank,True,,"Full‑time employees become eligible for paid parental leave after they have completed at least six months of continuous service, and the leave provides **16 weeks of fully paid time** following the birth, adoption, or foster placement of a child【1】.",0.5,5,"Candidate matches reference exactly on eligibility and duration, and adds consistent extra detail without error.",2097.07
-h05,rag:hybrid_rerank,True,,Bereavement leave allows up to **5 paid days** for the death of an immediate family member and **3 paid days** for the death of an extended family member【1】.,1.0,5,Candidate answer exactly matches the reference answer with correct numbers and details.,2341.39
-h06,rag:hybrid_rerank,True,,You must submit the request in the HR portal at least 10 business days before the start of the leave【1】.,0.0,5,"Candidate answer exactly matches the reference answer, providing the same requirement and timeframe.",2314.54
-h07,rag:hybrid_rerank,True,,"You are expected to work on‑site on **Tuesdays and Wednesdays** (employees living within 45 km of an office hub) and can work remotely on Monday, Thursday, and Friday.  
-The **core collaboration hours** are **10:00 AM – 3:00 PM** in your team’s primary time zone, during which you should be reachable on Slack and available for meetings【1】【3】.",1.0,5,Candidate correctly states on-site days (Tuesdays and Wednesdays) and core collaboration hours (10 AM‑3 PM) matching the reference; extra details do not contradict.,2189.83
-h08,rag:hybrid_rerank,True,,"A new full‑time hire receives a one‑time home‑office setup stipend of **$1,000** and also gets a **monthly remote‑connectivity allowance of $75** for high‑speed internet costs【1】.",1.0,5,"Candidate answer exactly matches the reference, providing the correct one-time stipend and monthly allowance.",6125.99
-h09,rag:hybrid_rerank,True,,"You may work from an international location for up to 20 business days per calendar year, and you must obtain written approval from your manager and People Operations at least 15 business days before you leave【1】.",1.0,5,"Candidate answer exactly matches reference, providing both the 20 business days limit and the 15 business days prior written approval requirement.",3359.8
-h10,rag:hybrid_rerank,True,,"Expense receipts must be uploaded to the finance portal **within 30 calendar days of the transaction date**【1】.  
-If a receipt (or claim) is submitted **after 30 days**, it requires **VP‑level approval** before it can be processed【1】【2】. (Reimbursements are then processed twice monthly and paid within 14 business days of approval.)",1.0,5,"Candidate correctly states the 30‑day deadline and that late submissions need VP‑level approval, matching the reference; extra details do not contradict.",6360.03
-h11,rag:hybrid_rerank,True,,"The standard hotel limit is $220 per night (before taxes). In designated high‑cost cities—such as San Francisco, New York, or London—the limit increases to $280 per night【1】.",1.0,5,"Candidate answer exactly matches the reference, providing the correct limits and cities.",17807.56
-h12,rag:hybrid_rerank,True,,"The allowed two‑factor authentication methods are a hardware security key or an authenticator app (SMS‑based verification is not permitted) [1].  
-Passwords must be at least 16 characters long [1].",1.0,5,"Candidate answer exactly matches the reference answer, covering both allowed 2FA methods and the minimum password length.",2102.66
-c01,rag:hybrid_rerank,True,,"The six Functions of the CSF 2.0 Core are:
-
-- GOVERN  
-- IDENTIFY  
-- PROTECT  
-- DETECT  
-- RESPOND  
-- RECOVER  
-
-These are listed as the six CSF Functions in the framework [3][5].",1.0,5,Candidate correctly lists all six CSF 2.0 Core Functions matching the reference answer.,3854.45
-c02,rag:hybrid_rerank,True,,"Govern is placed at the center of the CSF Functions wheel because it provides the overarching strategy, expectations, and policy that guide how an organization implements the other five Functions. In other words, GOVERN informs and directs the execution of IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER, so it sits in the middle of the wheel [1][3].",1.0,5,"Candidate answer correctly states that Govern informs how the other five functions are implemented, matching the reference and adding consistent detail.",2530.09
-c03,rag:hybrid_rerank,True,,"The four CSF Tiers, in order from lowest to highest, are:
-
-1. **Partial** (Tier 1)  
-2. **Risk Informed** (Tier 2)  
-3. **Repeatable** (Tier 3)  
-4. **Adaptive** (Tier 4)  
-
-These tiers are described in the NIST CSF documents as the progression of an organization’s cybersecurity risk governance and management practices【1†L1-L4】【2†L1-L4】.",1.0,5,"Candidate exactly matches the reference answer, listing all four CSF tiers in correct order with correct names.",4118.07
-c04,rag:hybrid_rerank,True,,"A Current Profile describes the cybersecurity (or AI risk‑management) outcomes an organization is **currently achieving or attempting to achieve** and how well each outcome is being met. In contrast, a Target Profile defines the **desired, future outcomes** the organization wants to achieve, reflecting prioritized goals, anticipated changes (e.g., new requirements, technologies, threat trends), and the state needed to meet its risk‑management objectives【1†L1-L4】【2†L1-L4】.",1.0,5,"Candidate accurately restates the distinction, matching reference and adding relevant detail without error.",6160.19
-c05,rag:hybrid_rerank,True,,"A Community Profile is a baseline of CSF outcomes that is created and published to address shared interests and goals among a number of organizations; it is typically developed for a particular sector, subsector, technology, threat type, or other use case and can be used by an organization as the basis for its own Target Profile【1†L1-L4】【2†L2-L5】",1.0,5,"Candidate answer accurately restates the reference definition, covering all key points without errors.",13661.86
-c06,rag:hybrid_rerank,True,,"The five steps for creating and using an Organizational Profile are:
-
-1. **Determine the information to be included** – decide what types of data (policies, risk priorities, BIA registers, requirements, tools, roles, etc.) the profile should contain for the selected CSF outcomes and document that information. [5]  
-
-2. **Gather the required information** – collect the organizational policies, risk‑management priorities, resources, enterprise risk profiles, BIA registers, cybersecurity requirements, practices, tools, and work‑role details needed for the profile. [5]  
-
-3. **Create the Organizational Profile** – compile the gathered information into the Current and/or Target Profile. [5]  
-
-4. **Analyze gaps and develop an action plan** – compare the Current Profile to the Target Profile, identify the differences, and produce a prioritized action plan (e.g., risk register, POA&M) to close those gaps. [4]  
-
-5. **Implement the action plan and update the profile** – execute the actions, monitor progress, and revise the Organizational Profile as the gaps are addressed. [4]",0.75,5,"Candidate lists the same five steps (scope, gather, create, analyze gaps/create action plan, implement/update) with equivalent wording.",6559.62
-c07,rag:hybrid_rerank,True,,"The CSF Core is not limited to traditional IT; it applies to all information‑communication technologies an organization uses, including cloud, mobile and **artificial‑intelligence systems**【1】.",0.3333,4,"Correctly states CSF Core applies beyond traditional IT to AI and other ICT, but omits mention of IoT and operational technology included in reference.",17425.52
-c08,rag:hybrid_rerank,True,,"No. While cybersecurity incidents (e.g., data breaches) can create privacy risks, privacy risks can also arise from other data‑processing activities that are unrelated to cybersecurity events【1】.",0.5,5,"Candidate correctly states that privacy risks are not always caused by cybersecurity incidents and adds that they can arise from other data-processing activities, matching the reference.",2113.1
-c09,rag:hybrid_rerank,True,,"The subcategory is **PR.DS‑11: “Backups of data are created, protected, maintained, and tested.”**【3】",0.0,5,"Exact match with reference answer, fully correct and complete.",8122.73
-c10,rag:hybrid_rerank,True,,"The Framework says an organization can handle negative risks by **mitigating, transferring, avoiding, or accepting** them【1】【3】.",1.0,5,Candidate answer exactly matches the reference answer.,2061.41
-c11,rag:hybrid_rerank,True,,The Category identifier for Cybersecurity Supply Chain Risk Management in the CSF Core is **GV.SC**【2】.,1.0,5,"Candidate exactly matches reference answer, providing the correct identifier GV.SC and context.",5104.96
-a01,rag:hybrid_rerank,True,,"The AI RMF defines an AI system as “an engineered or machine‑based system that can, for a given set of objectives, generate outputs such as predictions, recommendations, or decisions influencing real or virtual environments.” [1]",1.0,3,"Candidate captures the core definition but omits the phrase about operating with varying levels of autonomy, a key part of the reference answer.",3330.56
-a02,rag:hybrid_rerank,True,,"The AI RMF Core is composed of four functions: **GOVERN, MAP, MEASURE, and MANAGE**【1†L1-L4】【2†L2-L4】",1.0,5,"Candidate answer exactly matches the reference answer, listing all four functions correctly.",4233.21
-a03,rag:hybrid_rerank,True,,"The framework identifies the following characteristics of trustworthy AI systems:
-
-- **Valid and reliable**  
-- **Safe**  
-- **Secure and resilient**  
-- **Accountable and transparent**  
-- **Explainable and interpretable**  
-- **Privacy‑enhanced**  
-- **Fair, with harmful bias managed**  
-
-These characteristics are outlined in the NIST AI RMF as the key attributes of trustworthy AI [1].",1.0,5,"Candidate repeats all characteristics exactly as in reference answer, covering every item with correct phrasing.",2727.41
-a04,rag:hybrid_rerank,True,,The trustworthiness characteristic described as a necessary condition and the base for the others is **Valid & Reliable**【1】【3】.,1.0,5,Candidate answer exactly matches the reference answer.,2985.08
-a05,rag:hybrid_rerank,True,,"NIST has identified three major categories of AI bias: systemic bias, computational and statistical bias, and human‑cognitive bias【1】.",0.75,5,Candidate answer exactly matches the three categories listed in the reference answer.,2554.05
-a06,rag:hybrid_rerank,True,,"Transparency, explainability, and interpretability are distinct but complementary characteristics of AI systems.  
-
-* **Transparency** tells *what happened* in the system – it provides visibility into the system’s processes or data flow. [2]  
-* **Explainability** describes *how* a decision was made – it offers a representation of the underlying mechanisms that produced a particular prediction or recommendation. [1][2]  
-* **Interpretability** conveys *why* a decision was made – it gives meaning or context to the output, helping users understand its relevance to the system’s functional purpose. [2][1]",1.0,5,"Candidate accurately matches the reference, correctly defining transparency as 'what happened', explainability as 'how', and interpretability as 'why' with added context.",2160.48
-a07,rag:hybrid_rerank,True,,"In the AI RMF, risk is defined as the composite measure of an event’s probability of occurring together with the magnitude or degree of the consequences of that event【1】.",1.0,5,"Candidate answer exactly matches the reference definition, providing the same composite measure description.",1993.41
-a08,rag:hybrid_rerank,True,,"If an AI system is found to pose unacceptable negative risk—e.g., catastrophic risk or ongoing severe harm—the organization should halt its development and deployment in a safe manner and only resume once the risks can be adequately managed【1】.",0.5,5,"Candidate fully matches reference, stating to halt development and deployment safely until risks are managed.",4298.81
-a09,rag:hybrid_rerank,True,,"TEVV stands for **test, evaluation, verification, and validation**【1】.",1.0,5,Exact match with reference answer,4868.3
-a10,rag:hybrid_rerank,True,,The subcategory is **GOVERN 1.6** – “Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.”【1】,0.5,5,"Exact match with reference, includes correct subcategory and description.",1974.76
-a11,rag:hybrid_rerank,True,,The subcategory that calls for evaluating fairness and bias and documenting the results is **MEASURE 2.11**【1】.,0.0,5,"Candidate correctly identifies MEASURE 2.11, matching the reference answer exactly.",2159.22
-u01,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,1964.63
-u02,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,3084.15
-u03,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,2975.73
-u04,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,3561.65
-u05,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,6188.95
-u06,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,2419.16
+* **Transparency** answers the question of ""what happened"" in the system [1].
+* **Explainability** answers the question of ""how"" a decision was made in the system [1]. It also refers to a representation of the mechanisms underlying how AI systems operate [2].
+* **Interpretability** answers the question of ""why"" a decision was made by the system, along with its meaning or context to the user [1]. It refers specifically to the meaning of an AI system's output in the context of its designed functional purposes [2].",1.0,5,The candidate answer captures all the core facts from the reference answer accurately and expands on them correctly without any contradictions.,4457.94,45.26,4412.61,5773.76,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a07,rag:hybrid,True,,"In the context of the AI RMF, risk refers to the composite measure of an event’s probability of occurring and the magnitude or degree of the consequences of that corresponding event [2].",1.0,5,The candidate answer accurately captures all essential facts from the reference answer without any contradictions.,6902.96,37.59,6865.28,4080.64,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a08,rag:hybrid,True,,"If an AI system presents unacceptable negative risk levels, such as when severe harms are actually occurring or catastrophic risks are present, development and deployment should cease in a safe manner until the risks can be sufficiently managed.",1.0,5,The candidate answer captures every detail of the reference answer accurately and expands on the context without contradicting anything.,5936.93,64.16,5872.69,5191.22,gemini,gemini-2.5-flash,4,True,False,STOP,False
+a09,rag:hybrid,True,,"TEVV stands for test, evaluation, verification, and validation [3].",1.0,5,"The candidate answer accurately states what TEVV stands for, matching the reference answer completely.",4525.48,84.8,4440.61,32876.2,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a10,rag:hybrid,True,,GOVERN 1.6 is the subcategory about having mechanisms in place to inventory AI systems [1].,1.0,4,"Core answer correctly identifies GOVERN 1.6 and its focus on mechanisms to inventory AI systems, but omits the detail about being resourced according to organizational risk priorities.",8403.43,35.92,8367.43,606.67,gemini,gemini-2.5-flash,4,True,False,STOP,True
+a11,rag:hybrid,True,,MEASURE 2.11 requires that fairness and bias are evaluated and the results are documented [2].,1.0,5,"The candidate answer accurately identifies MEASURE 2.11 as the subcategory requiring the evaluation and documentation of fairness and bias, matching the reference answer.",5190.31,44.6,5145.63,4770.82,gemini,gemini-2.5-flash,4,True,False,STOP,True
+u01,rag:hybrid,,,I could not find this in the provided documents.,,,,5290.94,52.64,5238.18,,gemini,gemini-2.5-flash,4,True,False,STOP,
+u02,rag:hybrid,,,I could not find this in the provided documents.,,,,4311.61,66.09,4245.4,,gemini,gemini-2.5-flash,4,True,False,STOP,
+u03,rag:hybrid,,,I could not find this in the provided documents.,,,,7293.73,68.53,7225.03,,gemini,gemini-2.5-flash,4,True,False,STOP,
+u04,rag:hybrid,,,I could not find this in the provided documents.,,,,3883.93,43.01,3840.78,,gemini,gemini-2.5-flash,4,True,False,STOP,
+u05,rag:hybrid,,,I could not find this in the provided documents.,,,,4971.69,78.18,4893.42,,gemini,gemini-2.5-flash,4,True,False,STOP,
+u06,rag:hybrid,,,I could not find this in the provided documents.,,,,3743.19,81.09,3662.02,,gemini,gemini-2.5-flash,4,True,False,STOP,

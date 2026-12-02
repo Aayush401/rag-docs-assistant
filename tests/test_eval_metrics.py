@@ -3,6 +3,7 @@
 import pytest
 
 from eval.run_eval import (
+    _parse_judge_json,
     compute_hit_rate,
     compute_keyword_score,
     compute_mrr,
@@ -55,9 +56,11 @@ def test_compute_percentile() -> None:
 
 
 def test_compute_keyword_score() -> None:
-    """Verify case-insensitive keyword fraction calculation."""
-    answer = "Employees receive 24 vacation days and can carry over 5 until March 31."
-    assert compute_keyword_score(answer, ["24", "march 31", "missing"]) == pytest.approx(2 / 3)
+    """Verify case-insensitive, whitespace-normalized keyword fraction calculation."""
+    answer = "Employees receive 24 vacation days and 10\u202fbusiness days notice until March 31."
+    assert compute_keyword_score(answer, ["24", "10 business days", "march 31", "missing"]) == (
+        pytest.approx(3 / 4)
+    )
     assert compute_keyword_score(answer, []) == 0.0
 
 
@@ -78,3 +81,14 @@ def test_has_valid_citation_formats_and_bounds() -> None:
     assert has_valid_citation("Cited [1] and hallucinated [5].", num_sources=3) is False
     assert has_valid_citation("No citations here.", num_sources=3) is False
     assert has_valid_citation("Cited [1].", num_sources=0) is False
+
+
+def test_parse_judge_json_rejects_bad_json_and_booleans() -> None:
+    """Verify judge parser returns None on malformed JSON or invalid score types."""
+    assert _parse_judge_json('{"score": 4, "reason": "One minor detail missing."}') == (
+        4,
+        "One minor detail missing.",
+    )
+    assert _parse_judge_json("not valid json") is None
+    assert _parse_judge_json('{"score": true, "reason": "bad"}') is None
+    assert _parse_judge_json('{"score": 6, "reason": "out of range"}') is None
