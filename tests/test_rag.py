@@ -211,3 +211,53 @@ def test_llm_client_raises_unavailable_when_both_fail(
     client = LLMClient(settings=settings)
     with pytest.raises(LLMUnavailableError):
         client.generate("system", "user")
+
+
+def test_llm_client_retries_with_higher_max_tokens_on_truncation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify empty/truncated Groq response retries once at max_tokens=1500 before falling back."""
+    settings = Settings(
+        _env_file=None,
+        GROQ_API_KEY="dummy-groq-key",
+        GEMINI_API_KEY="dummy-gemini-key",
+    )
+    seen_max_tokens: list[int] = []
+
+    class TruncatingThenOkGroq:
+        def __init__(self, **kwargs: Any) -> None:
+            self.chat = SimpleNamespace(
+                completions=SimpleNamespace(create=self._create)
+            )
+
+        def _create(self, **kwargs: Any) -> Any:
+            seen_max_tokens.append(kwargs["max_tokens"])
+            if len(seen_max_tokens) == 1:
+                return SimpleNamespace(
+                    choices=[
+                        SimpleNamespace(
+                            message=SimpleNamespace(content=""),
+                            finish_reason="length",
+                        )
+                    ]
+                )
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(content="Complete answer [1]."),
+                        finish_reason="stop",
+                    )
+                ]
+            )
+
+    monkeypatch.setattr("app.llm.Groq", TruncatingThenOkGroq)
+
+    client = LLMClient(settings=settings)
+    result = client.generate("system", "user")
+
+    assert seen_max_tokens == [700, 1500]
+    assert result["provider"] == "groq"
+    assert result["attempts"] == 2
+    assert result["fallback_used"] is False
+    assert result["truncated"] is False
+    assert result["finish_reason"] == "stop"

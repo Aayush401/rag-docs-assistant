@@ -1,0 +1,362 @@
+[
+  {
+    "id": "h01",
+    "question": "How many days of paid annual vacation do full-time employees get each year?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Full-time employees receive 24 days of paid annual vacation per calendar year, accrued at 2 days per month.",
+    "expected_keywords": ["24"],
+    "answerable": true
+  },
+  {
+    "id": "h02",
+    "question": "If I don't use all my vacation, how much can I roll over and when do the remaining days disappear?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Up to 5 unused vacation days can be carried over into the first quarter of the next year; any beyond 5 expire on March 31.",
+    "expected_keywords": ["5", "March 31"],
+    "answerable": true
+  },
+  {
+    "id": "h03",
+    "question": "How many paid sick days and public holidays does an employee get per year?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "12 paid sick days and 11 paid public holidays per year.",
+    "expected_keywords": ["12", "11"],
+    "answerable": true
+  },
+  {
+    "id": "h04",
+    "question": "What do I need to qualify for paid parental leave, and how long does it last?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Full-time employees with at least 6 months of continuous service are eligible for 16 weeks of fully paid parental leave.",
+    "expected_keywords": ["16 weeks", "6 months"],
+    "answerable": true
+  },
+  {
+    "id": "h05",
+    "question": "How many days off can I take after a death in the immediate family versus the extended family?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Up to 5 paid days for an immediate family member and 3 paid days for an extended family member.",
+    "expected_keywords": ["5", "3"],
+    "answerable": true
+  },
+  {
+    "id": "h06",
+    "question": "How early must I request planned time off of three or more consecutive days?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Submit the request in the HR portal at least 10 business days in advance.",
+    "expected_keywords": ["10 business days"],
+    "answerable": true
+  },
+  {
+    "id": "h07",
+    "question": "Which days am I expected to be in the office, and what are the core collaboration hours?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Employees living within 45 km of an office hub work on-site on Tuesdays and Wednesdays; core collaboration hours are 10:00 AM to 3:00 PM in the team's primary time zone.",
+    "expected_keywords": ["Tuesday", "Wednesday", "10:00", "3:00"],
+    "answerable": true
+  },
+  {
+    "id": "h08",
+    "question": "What money does a new hire get to set up a home office, and is there a recurring internet allowance?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "A one-time home office setup stipend of $1,000 and a monthly remote connectivity allowance of $75.",
+    "expected_keywords": ["1,000", "75"],
+    "answerable": true
+  },
+  {
+    "id": "h09",
+    "question": "For how long can I work from another country in a year, and how far ahead do I need approval?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Up to 20 business days per calendar year, with written approval from the manager and People Operations at least 15 business days before departure.",
+    "expected_keywords": ["20", "15"],
+    "answerable": true
+  },
+  {
+    "id": "h10",
+    "question": "What is the deadline for submitting expense receipts, and what happens if I am late?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Receipts must be uploaded within 30 calendar days of the transaction; claims submitted after 30 days require VP-level approval.",
+    "expected_keywords": ["30", "VP"],
+    "answerable": true
+  },
+  {
+    "id": "h11",
+    "question": "What is the nightly hotel limit when traveling, and is it higher in some cities?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "Up to $220 per night (before taxes), or up to $280 per night in designated high-cost cities such as San Francisco, New York, or London.",
+    "expected_keywords": ["220", "280"],
+    "answerable": true
+  },
+  {
+    "id": "h12",
+    "question": "What kind of two-factor authentication is allowed, and what is the minimum password length?",
+    "expected_file": "company_handbook.md",
+    "expected_pages": [1],
+    "reference_answer": "2FA must use a hardware security key or authenticator app; SMS-based verification is not permitted. Passwords must be at least 16 characters.",
+    "expected_keywords": ["authenticator", "SMS", "16"],
+    "answerable": true
+  },
+  {
+    "id": "c01",
+    "question": "What are the six Functions of the CSF 2.0 Core?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [8, 31],
+    "reference_answer": "Govern, Identify, Protect, Detect, Respond, and Recover.",
+    "expected_keywords": ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"],
+    "answerable": true
+  },
+  {
+    "id": "c02",
+    "question": "Why is Govern placed in the middle of the CSF Functions wheel?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [9],
+    "reference_answer": "Because Govern informs how an organization will implement the other five Functions.",
+    "expected_keywords": ["inform", "other five"],
+    "answerable": true
+  },
+  {
+    "id": "c03",
+    "question": "What are the four CSF Tiers, from lowest to highest?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [12, 29, 31],
+    "reference_answer": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4).",
+    "expected_keywords": ["Partial", "Risk Informed", "Repeatable", "Adaptive"],
+    "answerable": true
+  },
+  {
+    "id": "c04",
+    "question": "How does a Current Profile differ from a Target Profile?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [11, 31],
+    "reference_answer": "A Current Profile specifies the Core outcomes the organization is currently achieving (or attempting to achieve) and to what extent; a Target Profile specifies the desired outcomes the organization has selected and prioritized.",
+    "expected_keywords": ["current", "target", "outcomes"],
+    "answerable": true
+  },
+  {
+    "id": "c05",
+    "question": "What is a Community Profile?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [11, 31],
+    "reference_answer": "A baseline of CSF outcomes created and published to address shared interests and goals among a number of organizations, typically for a sector, subsector, technology, or threat type; an organization can use it as the basis for its own Target Profile.",
+    "expected_keywords": ["baseline", "shared", "Target Profile"],
+    "answerable": true
+  },
+  {
+    "id": "c06",
+    "question": "What are the five steps for creating and using an Organizational Profile?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [11, 12],
+    "reference_answer": "1) Scope the profile, 2) gather needed information, 3) create the profile, 4) analyze gaps and create an action plan, 5) implement the action plan and update the profile.",
+    "expected_keywords": ["scope", "gather", "gaps", "action plan"],
+    "answerable": true
+  },
+  {
+    "id": "c07",
+    "question": "Does the CSF Core only apply to traditional IT, or also to newer technology like AI?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [10, 19],
+    "reference_answer": "It applies to all ICT, including IT, IoT, and operational technology, and to cloud, mobile, and artificial intelligence systems.",
+    "expected_keywords": ["artificial intelligence", "IoT", "cloud"],
+    "answerable": true
+  },
+  {
+    "id": "c08",
+    "question": "Are privacy risks always caused by cybersecurity incidents?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [18],
+    "reference_answer": "No. Privacy risks can also arise by means unrelated to cybersecurity incidents, such as from an organization's data processing itself.",
+    "expected_keywords": ["unrelated", "data processing"],
+    "answerable": true
+  },
+  {
+    "id": "c09",
+    "question": "Which CSF subcategory covers creating, protecting, maintaining and testing data backups?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [25],
+    "reference_answer": "PR.DS-11: Backups of data are created, protected, maintained, and tested.",
+    "expected_keywords": ["PR.DS-11"],
+    "answerable": true
+  },
+  {
+    "id": "c10",
+    "question": "According to the Cybersecurity Framework, what are the ways an organization can handle negative risks?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [15],
+    "reference_answer": "Mitigating, transferring, avoiding, or accepting negative risks.",
+    "expected_keywords": ["mitigating", "transferring", "avoiding", "accepting"],
+    "answerable": true
+  },
+  {
+    "id": "c11",
+    "question": "What is the Category identifier for cybersecurity supply chain risk management in the CSF Core?",
+    "expected_file": "nist_csf.pdf",
+    "expected_pages": [18, 20, 22],
+    "reference_answer": "GV.SC, a Category under the Govern Function.",
+    "expected_keywords": ["GV.SC"],
+    "answerable": true
+  },
+  {
+    "id": "a01",
+    "question": "How does the AI RMF define an AI system?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [6],
+    "reference_answer": "An engineered or machine-based system that can, for a given set of objectives, generate outputs such as predictions, recommendations, or decisions influencing real or virtual environments, operating with varying levels of autonomy.",
+    "expected_keywords": ["engineered", "predictions", "recommendations", "decisions"],
+    "answerable": true
+  },
+  {
+    "id": "a02",
+    "question": "What are the four functions that make up the AI RMF Core?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [8, 25],
+    "reference_answer": "GOVERN, MAP, MEASURE, and MANAGE.",
+    "expected_keywords": ["Govern", "Map", "Measure", "Manage"],
+    "answerable": true
+  },
+  {
+    "id": "a03",
+    "question": "Which characteristics does the framework say trustworthy AI systems should have?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [8, 17],
+    "reference_answer": "Valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.",
+    "expected_keywords": ["valid", "safe", "secure", "accountable", "explainable", "privacy", "fair"],
+    "answerable": true
+  },
+  {
+    "id": "a04",
+    "question": "Which trustworthiness characteristic is described as a necessary condition and the base for the others?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [17],
+    "reference_answer": "Valid and Reliable.",
+    "expected_keywords": ["valid", "reliable"],
+    "answerable": true
+  },
+  {
+    "id": "a05",
+    "question": "What three major categories of AI bias has NIST identified?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [23],
+    "reference_answer": "Systemic, computational and statistical, and human-cognitive biases.",
+    "expected_keywords": ["systemic", "computational", "statistical", "human-cognitive"],
+    "answerable": true
+  },
+  {
+    "id": "a06",
+    "question": "How do transparency, explainability and interpretability differ from each other?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [22],
+    "reference_answer": "Transparency answers 'what happened' in the system, explainability answers 'how' a decision was made, and interpretability answers 'why' a decision was made and its meaning to the user.",
+    "expected_keywords": ["what", "how", "why"],
+    "answerable": true
+  },
+  {
+    "id": "a07",
+    "question": "How is risk defined in the context of the AI RMF?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [9],
+    "reference_answer": "A composite measure of an event's probability of occurring and the magnitude or degree of the consequences of that event.",
+    "expected_keywords": ["probability", "magnitude"],
+    "answerable": true
+  },
+  {
+    "id": "a08",
+    "question": "What should an organization do if an AI system shows catastrophic risk or is already causing severe harm?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [13],
+    "reference_answer": "Development and deployment should cease in a safe manner until the risks can be sufficiently managed.",
+    "expected_keywords": ["cease", "safe manner"],
+    "answerable": true
+  },
+  {
+    "id": "a09",
+    "question": "What does TEVV stand for in the AI RMF?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [14, 40, 41],
+    "reference_answer": "Test, evaluation, verification, and validation.",
+    "expected_keywords": ["test", "evaluation", "verification", "validation"],
+    "answerable": true
+  },
+  {
+    "id": "a10",
+    "question": "Which GOVERN subcategory is about having mechanisms to inventory AI systems?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [28],
+    "reference_answer": "GOVERN 1.6: Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.",
+    "expected_keywords": ["GOVERN 1.6", "inventory"],
+    "answerable": true
+  },
+  {
+    "id": "a11",
+    "question": "Which MEASURE subcategory requires evaluating fairness and bias and documenting the results?",
+    "expected_file": "nist_ai_rmf.pdf",
+    "expected_pages": [35],
+    "reference_answer": "MEASURE 2.11: Fairness and bias, as identified in the MAP function, are evaluated and results are documented.",
+    "expected_keywords": ["MEASURE 2.11"],
+    "answerable": true
+  },
+  {
+    "id": "u01",
+    "question": "Who won the football world cup in 2018?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "u02",
+    "question": "What is the best recipe for chocolate chip cookies?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "u03",
+    "question": "What is the current stock price of Apple?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "u04",
+    "question": "How many days of paid marriage leave does Northwind Labs offer?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "u05",
+    "question": "Which programming language is the CSF 2.0 Reference Tool written in?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "u06",
+    "question": "Which neural network architecture does the AI RMF recommend for image classification?",
+    "expected_file": null,
+    "expected_pages": [],
+    "reference_answer": "NOT_IN_DOCUMENTS",
+    "expected_keywords": [],
+    "answerable": false
+  }
+]

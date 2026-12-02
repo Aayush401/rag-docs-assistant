@@ -14,6 +14,9 @@ SYSTEM_PROMPT = (
     "You are a helpful document assistant. Answer the user's question ONLY using the "
     "numbered context passages provided below.\n"
     "- Cite every claim with the passage number in square brackets, like [1] or [2][3].\n"
+    "- Every sentence that states a fact must end with a citation like [1]. "
+    "Use square brackets with plain digits only. "
+    'Example: "Employees get 24 days of leave [1]."\n'
     '- If the context does not contain the answer, reply exactly: '
     f'"{REFUSAL_MESSAGE}"\n'
     "- Never use outside knowledge or guess missing facts.\n"
@@ -22,7 +25,7 @@ SYSTEM_PROMPT = (
 )
 
 _CACHE_MAX_SIZE = 128
-_answer_cache: OrderedDict[tuple[str, int, str], tuple[QueryResponse, str, str]] = (
+_answer_cache: OrderedDict[tuple[str, int, str], tuple[QueryResponse, dict[str, Any]]] = (
     OrderedDict()
 )
 
@@ -61,25 +64,39 @@ def build_context(
     return "\n\n".join(parts), included
 
 
-def run_rag(
+def _store_cache_entry(
+    key: tuple[str, int, str],
+    value: tuple[QueryResponse, dict[str, Any]],
+) -> None:
+    """Insert an entry into the bounded LRU cache."""
+    _answer_cache[key] = value
+    _answer_cache.move_to_end(key)
+    if len(_answer_cache) > _CACHE_MAX_SIZE:
+        _answer_cache.popitem(last=False)
+
+
+def run_rag_detailed(
     question: str,
     top_k: int = 5,
     mode: str = "hybrid",
     retriever: Any | None = None,
     llm: Any | None = None,
-) -> tuple[QueryResponse, str, str]:
-    """Execute the RAG pipeline and return (QueryResponse, provider, model)."""
+) -> tuple[QueryResponse, dict[str, Any]]:
+    """Execute the RAG pipeline and return (QueryResponse, timing/provider diagnostics)."""
     cache_key = (_normalize_question(question), top_k, mode)
     if cache_key in _answer_cache:
         _answer_cache.move_to_end(cache_key)
         return _answer_cache[cache_key]
 
-    start = time.perf_counter()
+    total_start = time.perf_counter()
     active_retriever = retriever if retriever is not None else get_retriever()
+
+    retrieval_start = time.perf_counter()
     chunks = active_retriever.retrieve(question, k=top_k, mode=mode)
+    retrieval_ms = (time.perf_counter() - retrieval_start) * 1000.0
 
     if not chunks:
-        latency_ms = (time.perf_counter() - start) * 1000.0
+        latency_ms = (time.perf_counter() - total_start) * 1000.0
         response = QueryResponse(
             answer=REFUSAL_MESSAGE,
             sources=[],
@@ -87,13 +104,22 @@ def run_rag(
             provider="none",
             model="none",
         )
-        result = (response, "none", "none")
-        _store_cache_entry(cache_key, result)
-        return result
+        meta = {
+            "provider": "none",
+            "model": "none",
+            "retrieval_ms": retrieval_ms,
+            "llm_ms": 0.0,
+            "attempts": 0,
+            "fallback_used": False,
+            "finish_reason": "",
+            "truncated": False,
+        }
+        _store_cache_entry(cache_key, (response, meta))
+        return response, meta
 
     context, included_chunks = build_context(chunks)
     if not included_chunks:
-        latency_ms = (time.perf_counter() - start) * 1000.0
+        latency_ms = (time.perf_counter() - total_start) * 1000.0
         response = QueryResponse(
             answer=REFUSAL_MESSAGE,
             sources=[],
@@ -101,13 +127,25 @@ def run_rag(
             provider="none",
             model="none",
         )
-        result = (response, "none", "none")
-        _store_cache_entry(cache_key, result)
-        return result
+        meta = {
+            "provider": "none",
+            "model": "none",
+            "retrieval_ms": retrieval_ms,
+            "llm_ms": 0.0,
+            "attempts": 0,
+            "fallback_used": False,
+            "finish_reason": "",
+            "truncated": False,
+        }
+        _store_cache_entry(cache_key, (response, meta))
+        return response, meta
 
     user_prompt = f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer:"
     active_llm = llm if llm is not None else get_llm()
+
+    llm_start = time.perf_counter()
     llm_result = active_llm.generate(SYSTEM_PROMPT, user_prompt)
+    llm_ms = (time.perf_counter() - llm_start) * 1000.0
 
     sources = [
         Source(
@@ -118,7 +156,7 @@ def run_rag(
         )
         for chunk in included_chunks
     ]
-    latency_ms = (time.perf_counter() - start) * 1000.0
+    latency_ms = (time.perf_counter() - total_start) * 1000.0
     provider = str(llm_result.get("provider", "unknown"))
     model = str(llm_result.get("model", "unknown"))
     response = QueryResponse(
@@ -128,20 +166,36 @@ def run_rag(
         provider=provider,
         model=model,
     )
-    result = (response, provider, model)
-    _store_cache_entry(cache_key, result)
-    return result
+    meta = {
+        "provider": provider,
+        "model": model,
+        "retrieval_ms": retrieval_ms,
+        "llm_ms": llm_ms,
+        "attempts": int(llm_result.get("attempts", 1)),
+        "fallback_used": bool(llm_result.get("fallback_used", False)),
+        "finish_reason": str(llm_result.get("finish_reason", "")),
+        "truncated": bool(llm_result.get("truncated", False)),
+    }
+    _store_cache_entry(cache_key, (response, meta))
+    return response, meta
 
 
-def _store_cache_entry(
-    key: tuple[str, int, str],
-    value: tuple[QueryResponse, str, str],
-) -> None:
-    """Insert an entry into the bounded LRU cache."""
-    _answer_cache[key] = value
-    _answer_cache.move_to_end(key)
-    if len(_answer_cache) > _CACHE_MAX_SIZE:
-        _answer_cache.popitem(last=False)
+def run_rag(
+    question: str,
+    top_k: int = 5,
+    mode: str = "hybrid",
+    retriever: Any | None = None,
+    llm: Any | None = None,
+) -> tuple[QueryResponse, str, str]:
+    """Execute the RAG pipeline and return (QueryResponse, provider, model)."""
+    response, meta = run_rag_detailed(
+        question=question,
+        top_k=top_k,
+        mode=mode,
+        retriever=retriever,
+        llm=llm,
+    )
+    return response, meta["provider"], meta["model"]
 
 
 def answer_question(
@@ -152,7 +206,7 @@ def answer_question(
     llm: Any | None = None,
 ) -> QueryResponse:
     """Answer a question from indexed documents and return a QueryResponse."""
-    response, _, _ = run_rag(
+    response, _ = run_rag_detailed(
         question=question,
         top_k=top_k,
         mode=mode,
