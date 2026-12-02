@@ -16,8 +16,8 @@ def test_settings_loads_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert settings.GROQ_API_KEY == ""
     assert settings.GEMINI_API_KEY == ""
-    assert settings.GROQ_MODEL == "llama-3.3-70b-versatile"
-    assert settings.GEMINI_MODEL == "gemini-2.0-flash"
+    assert settings.GROQ_MODEL == "openai/gpt-oss-120b"
+    assert settings.GEMINI_MODEL == "gemini-2.5-flash"
     assert settings.EMBEDDING_MODEL == "BAAI/bge-small-en-v1.5"
     assert settings.CHROMA_DIR == "./chroma_db"
     assert settings.UPLOAD_DIR == "./data/uploads"

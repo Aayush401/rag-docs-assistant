@@ -17,8 +17,8 @@ class Settings(BaseSettings):
 
     GROQ_API_KEY: str = Field(default="", repr=False)
     GEMINI_API_KEY: str = Field(default="", repr=False)
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
-    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    GEMINI_MODEL: str = "gemini-2.5-flash"
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
     CHROMA_DIR: str = "./chroma_db"
     UPLOAD_DIR: str = "./data/uploads"

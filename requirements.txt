@@ -8,7 +8,7 @@ sentence-transformers
 rank_bm25
 pypdf
 groq
-google-generativeai
+google-genai
 gradio
 pytest
 httpx
