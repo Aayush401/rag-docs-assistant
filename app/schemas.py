@@ -36,6 +36,8 @@ class QueryResponse(BaseModel):
     answer: str
     sources: list[Source]
     latency_ms: float
+    provider: str = ""
+    model: str = ""
 
 
 class HealthResponse(BaseModel):

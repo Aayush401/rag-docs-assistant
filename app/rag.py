@@ -84,6 +84,8 @@ def run_rag(
             answer=REFUSAL_MESSAGE,
             sources=[],
             latency_ms=latency_ms,
+            provider="none",
+            model="none",
         )
         result = (response, "none", "none")
         _store_cache_entry(cache_key, result)
@@ -96,6 +98,8 @@ def run_rag(
             answer=REFUSAL_MESSAGE,
             sources=[],
             latency_ms=latency_ms,
+            provider="none",
+            model="none",
         )
         result = (response, "none", "none")
         _store_cache_entry(cache_key, result)
@@ -115,16 +119,16 @@ def run_rag(
         for chunk in included_chunks
     ]
     latency_ms = (time.perf_counter() - start) * 1000.0
+    provider = str(llm_result.get("provider", "unknown"))
+    model = str(llm_result.get("model", "unknown"))
     response = QueryResponse(
         answer=llm_result["text"],
         sources=sources,
         latency_ms=latency_ms,
+        provider=provider,
+        model=model,
     )
-    result = (
-        response,
-        str(llm_result.get("provider", "unknown")),
-        str(llm_result.get("model", "unknown")),
-    )
+    result = (response, provider, model)
     _store_cache_entry(cache_key, result)
     return result
 

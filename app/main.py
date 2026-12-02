@@ -1,23 +1,30 @@
-"""FastAPI application exposing document ingestion, RAG query, and admin endpoints."""
+"""FastAPI application exposing document ingestion, RAG query, and Gradio UI."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 import logging
 from pathlib import Path
-import re
 import time
 from typing import Any
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
+import gradio as gr
 
 from app.config import Settings, get_settings
-from app.ingestion import SUPPORTED_EXTENSIONS, ingest_path
+from app.ingestion import ingest_path
 from app.llm import LLMClient, LLMUnavailableError, get_llm
 from app.rag import answer_question, clear_cache
 from app.retriever import Retriever, get_retriever
 from app.schemas import HealthResponse, IngestResponse, QueryRequest, QueryResponse
+from app.ui import build_ui
+from app.uploads import (
+    UploadValidationError,
+    read_upload_with_limit,
+    save_and_ingest_bytes,
+    validate_extension,
+)
 from app.vectorstore import VectorStore, get_vector_store
 
 logging.basicConfig(
@@ -25,9 +32,6 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
 logger = logging.getLogger("rag_docs_assistant")
-
-_SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9._-]")
-_READ_CHUNK_BYTES = 1024 * 1024
 
 
 def get_settings_dep() -> Settings:
@@ -116,34 +120,6 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
     )
 
 
-def _sanitize_filename(raw_name: str | None) -> str:
-    """Strip directory components and replace unsafe characters in an upload filename."""
-    base_name = (raw_name or "").replace("\\", "/").split("/")[-1].strip()
-    cleaned = _SAFE_FILENAME_RE.sub("_", base_name)
-    while ".." in cleaned:
-        cleaned = cleaned.replace("..", "_")
-    cleaned = cleaned.lstrip(".")
-    return cleaned or "uploaded_file"
-
-
-async def _read_upload_with_limit(file: UploadFile, max_bytes: int) -> bytes:
-    """Read an uploaded file in chunks and reject payloads exceeding max_bytes."""
-    chunks: list[bytes] = []
-    total = 0
-    while True:
-        chunk = await file.read(_READ_CHUNK_BYTES)
-        if not chunk:
-            break
-        total += len(chunk)
-        if total > max_bytes:
-            raise HTTPException(
-                status_code=413,
-                detail=f"File exceeds maximum allowed size of {max_bytes // (1024 * 1024)} MB.",
-            )
-        chunks.append(chunk)
-    return b"".join(chunks)
-
-
 @app.get("/health", response_model=HealthResponse)
 def health(store: VectorStore = Depends(get_store_dep)) -> HealthResponse:
     """Return service health status and number of indexed chunks."""
@@ -157,48 +133,12 @@ async def ingest_file(
     store: VectorStore = Depends(get_store_dep),
 ) -> IngestResponse:
     """Upload, validate, save, and index a .pdf, .txt, or .md document."""
-    safe_name = _sanitize_filename(file.filename)
-    ext = Path(safe_name).suffix.lower()
-    if ext not in SUPPORTED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"Unsupported file type '{ext or 'none'}'. "
-                f"Allowed extensions: {', '.join(sorted(SUPPORTED_EXTENSIONS))}."
-            ),
-        )
-
-    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
-    content = await _read_upload_with_limit(file, max_bytes)
-
-    upload_dir = Path(settings.UPLOAD_DIR)
-    upload_dir.mkdir(parents=True, exist_ok=True)
-    dest_path = upload_dir / safe_name
-    dest_path.write_bytes(content)
-
     try:
-        chunks = ingest_path(str(dest_path))
-        if not chunks:
-            dest_path.unlink(missing_ok=True)
-            raise HTTPException(
-                status_code=422,
-                detail="No extractable text found in the uploaded file.",
-            )
-        chunks_added = store.add_chunks(chunks)
-    except HTTPException:
-        raise
-    except Exception:
-        dest_path.unlink(missing_ok=True)
-        raise
-
-    if chunks_added > 0:
-        clear_cache()
-
-    return IngestResponse(
-        filename=safe_name,
-        chunks_added=chunks_added,
-        total_chunks=store.count(),
-    )
+        validate_extension(file.filename)
+        content = await read_upload_with_limit(file, settings.MAX_UPLOAD_MB)
+        return save_and_ingest_bytes(file.filename, content, settings, store)
+    except UploadValidationError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail)
 
 
 @app.post("/query", response_model=QueryResponse)
@@ -236,3 +176,6 @@ def reset_store(store: VectorStore = Depends(get_store_dep)) -> dict[str, str]:
     store.reset()
     clear_cache()
     return {"status": "ok", "message": "Vector store and answer cache cleared."}
+
+
+app = gr.mount_gradio_app(app, build_ui(), path="/")
