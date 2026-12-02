@@ -1,14 +1,14 @@
 """Evaluation runner for retrieval modes and the full grounded RAG pipeline."""
 
 import argparse
-from collections import defaultdict
 import csv
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import re
 import sys
 import time
+from collections import defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -104,7 +104,7 @@ def is_refusal(answer: str) -> bool:
 
 
 def has_valid_citation(answer: str, num_sources: int) -> bool:
-    """Return True if answer cites sources using [1], [1][2], [1, 2], or [1-3] and all IDs are valid."""
+    """Return True if all [1], [1][2], [1, 2], or [1-3] citations map to valid sources."""
     if num_sources <= 0:
         return False
 
@@ -328,7 +328,10 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
             f"{meta['unanswerable_questions']} unanswerable)"
         ),
         f"- **LLM Provider / Model:** {meta['llm_provider']} / {meta['llm_model']}",
-        "- **Timing Note:** One uncounted warm-up query was run per mode before timing to exclude model-loading overhead.",
+        (
+            "- **Timing Note:** One uncounted warm-up query was run per mode before timing "
+            "to exclude model-loading overhead."
+        ),
         "",
         "## Retrieval Modes Comparison",
         "",
@@ -344,20 +347,14 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
 
     lines.extend(["", "### Hit@5 by Source File", ""])
     all_files = sorted(
-        {
-            fname
-            for stats in metrics["retrieval"].values()
-            for fname in stats["hit_rate@5_by_file"]
-        }
+        {fname for stats in metrics["retrieval"].values() for fname in stats["hit_rate@5_by_file"]}
     )
     if all_files:
         header = "| Mode | " + " | ".join(f"`{f}`" for f in all_files) + " |"
         sep = "| --- | " + " | ".join("---:" for _ in all_files) + " |"
         lines.extend([header, sep])
         for mode, stats in metrics["retrieval"].items():
-            vals = " | ".join(
-                f"{stats['hit_rate@5_by_file'].get(f, 0.0):.3f}" for f in all_files
-            )
+            vals = " | ".join(f"{stats['hit_rate@5_by_file'].get(f, 0.0):.3f}" for f in all_files)
             lines.append(f"| `{mode}` | {vals} |")
 
     lines.extend(["", "## Full RAG Pipeline", ""])
@@ -367,7 +364,10 @@ def _build_markdown_report(metrics: dict[str, Any]) -> str:
     else:
         lines.extend(
             [
-                "| Mode | Judge Avg | Keyword Score | Citation Rate | Refusal Acc | False Refusal | P50 (ms) | P95 (ms) |",
+                (
+                    "| Mode | Judge Avg | Keyword Score | Citation Rate | "
+                    "Refusal Acc | False Refusal | P50 (ms) | P95 (ms) |"
+                ),
                 "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
@@ -528,11 +528,19 @@ def _evaluate_full_rag(
             )
 
             metrics["full_rag"][mode] = {
-                "judge_avg": round(sum(judge_scores) / len(judge_scores), 3) if judge_scores else None,
-                "keyword_avg": round(sum(keyword_scores) / len(keyword_scores), 4) if keyword_scores else None,
+                "judge_avg": round(sum(judge_scores) / len(judge_scores), 3)
+                if judge_scores
+                else None,
+                "keyword_avg": round(sum(keyword_scores) / len(keyword_scores), 4)
+                if keyword_scores
+                else None,
                 "citation_rate": round(sum(citations) / len(citations), 4) if citations else None,
-                "refusal_accuracy": round(sum(refusals_unans) / len(refusals_unans), 4) if refusals_unans else None,
-                "false_refusal_rate": round(sum(false_refusals) / len(false_refusals), 4) if false_refusals else None,
+                "refusal_accuracy": round(sum(refusals_unans) / len(refusals_unans), 4)
+                if refusals_unans
+                else None,
+                "false_refusal_rate": round(sum(false_refusals) / len(false_refusals), 4)
+                if false_refusals
+                else None,
                 "p50_latency_ms": round(compute_percentile(latencies, 50), 2),
                 "p95_latency_ms": round(compute_percentile(latencies, 95), 2),
                 "errors": errors,
@@ -549,8 +557,12 @@ def _evaluate_full_rag(
 
 def parse_args() -> argparse.Namespace:
     """Parse evaluation CLI flags."""
-    parser = argparse.ArgumentParser(description="Evaluate RAG Docs Assistant retrieval and generation.")
-    parser.add_argument("--quick", action="store_true", help="Run retrieval metrics only (no LLM calls).")
+    parser = argparse.ArgumentParser(
+        description="Evaluate RAG Docs Assistant retrieval and generation."
+    )
+    parser.add_argument(
+        "--quick", action="store_true", help="Run retrieval metrics only (no LLM calls)."
+    )
     parser.add_argument(
         "--modes",
         type=str,
@@ -564,8 +576,12 @@ def parse_args() -> argparse.Namespace:
         help="Comma-separated modes for full RAG + LLM judge evaluation.",
     )
     parser.add_argument("--top-k", type=int, default=5, help="Top-k cutoff for RAG and hit flag.")
-    parser.add_argument("--sleep", type=float, default=3.0, help="Seconds to sleep between LLM calls.")
-    parser.add_argument("--limit", type=int, default=None, help="Only evaluate the first N questions.")
+    parser.add_argument(
+        "--sleep", type=float, default=3.0, help="Seconds to sleep between LLM calls."
+    )
+    parser.add_argument(
+        "--limit", type=int, default=None, help="Only evaluate the first N questions."
+    )
     return parser.parse_args()
 
 
@@ -589,7 +605,7 @@ def main() -> None:
     unanswerable_count = len(questions) - answerable_count
     metrics: dict[str, Any] = {
         "metadata": {
-            "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            "date": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             "embedding_model": settings.EMBEDDING_MODEL,
             "chunk_size": settings.CHUNK_SIZE,
             "chunk_overlap": settings.CHUNK_OVERLAP,

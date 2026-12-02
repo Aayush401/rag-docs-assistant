@@ -84,13 +84,13 @@
       "errors": 0
     },
     "hybrid_rerank": {
-      "judge_avg": 4.88,
-      "keyword_avg": 0.8233,
-      "citation_rate": 0.28,
-      "refusal_accuracy": 0.0,
+      "judge_avg": 4.912,
+      "keyword_avg": 0.8039,
+      "citation_rate": 0.2647,
+      "refusal_accuracy": 1.0,
       "false_refusal_rate": 0.0,
-      "p50_latency_ms": 3854.45,
-      "p95_latency_ms": 16672.79,
+      "p50_latency_ms": 3179.11,
+      "p95_latency_ms": 13850.04,
       "errors": 0
     }
   }

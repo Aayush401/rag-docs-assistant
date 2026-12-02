@@ -15,7 +15,7 @@ class Reranker:
     def __init__(self, model_name: str = _DEFAULT_RERANKER_MODEL) -> None:
         """Initialize the reranker without downloading weights yet."""
         self.model_name: str = model_name
-        self._model: "CrossEncoder | None" = None
+        self._model: CrossEncoder | None = None
 
     def _get_model(self) -> "CrossEncoder":
         """Load and cache the CrossEncoder model on first use."""
@@ -39,7 +39,7 @@ class Reranker:
         scores = self._get_model().predict(pairs)
 
         reranked: list[dict[str, Any]] = []
-        for chunk, new_score in zip(chunks, scores):
+        for chunk, new_score in zip(chunks, scores, strict=True):
             item = dict(chunk)
             if "score" in item:
                 item["retrieval_score"] = item["score"]

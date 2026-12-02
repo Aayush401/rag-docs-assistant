@@ -265,3 +265,32 @@ c10,rag:hybrid_rerank,True,,"The Framework says an organization can handle negat
 c11,rag:hybrid_rerank,True,,The Category identifier for Cybersecurity Supply Chain Risk Management in the CSF Core is **GV.SC**【2】.,1.0,5,"Candidate exactly matches reference answer, providing the correct identifier GV.SC and context.",5104.96
 a01,rag:hybrid_rerank,True,,"The AI RMF defines an AI system as “an engineered or machine‑based system that can, for a given set of objectives, generate outputs such as predictions, recommendations, or decisions influencing real or virtual environments.” [1]",1.0,3,"Candidate captures the core definition but omits the phrase about operating with varying levels of autonomy, a key part of the reference answer.",3330.56
 a02,rag:hybrid_rerank,True,,"The AI RMF Core is composed of four functions: **GOVERN, MAP, MEASURE, and MANAGE**【1†L1-L4】【2†L2-L4】",1.0,5,"Candidate answer exactly matches the reference answer, listing all four functions correctly.",4233.21
+a03,rag:hybrid_rerank,True,,"The framework identifies the following characteristics of trustworthy AI systems:
+
+- **Valid and reliable**  
+- **Safe**  
+- **Secure and resilient**  
+- **Accountable and transparent**  
+- **Explainable and interpretable**  
+- **Privacy‑enhanced**  
+- **Fair, with harmful bias managed**  
+
+These characteristics are outlined in the NIST AI RMF as the key attributes of trustworthy AI [1].",1.0,5,"Candidate repeats all characteristics exactly as in reference answer, covering every item with correct phrasing.",2727.41
+a04,rag:hybrid_rerank,True,,The trustworthiness characteristic described as a necessary condition and the base for the others is **Valid & Reliable**【1】【3】.,1.0,5,Candidate answer exactly matches the reference answer.,2985.08
+a05,rag:hybrid_rerank,True,,"NIST has identified three major categories of AI bias: systemic bias, computational and statistical bias, and human‑cognitive bias【1】.",0.75,5,Candidate answer exactly matches the three categories listed in the reference answer.,2554.05
+a06,rag:hybrid_rerank,True,,"Transparency, explainability, and interpretability are distinct but complementary characteristics of AI systems.  
+
+* **Transparency** tells *what happened* in the system – it provides visibility into the system’s processes or data flow. [2]  
+* **Explainability** describes *how* a decision was made – it offers a representation of the underlying mechanisms that produced a particular prediction or recommendation. [1][2]  
+* **Interpretability** conveys *why* a decision was made – it gives meaning or context to the output, helping users understand its relevance to the system’s functional purpose. [2][1]",1.0,5,"Candidate accurately matches the reference, correctly defining transparency as 'what happened', explainability as 'how', and interpretability as 'why' with added context.",2160.48
+a07,rag:hybrid_rerank,True,,"In the AI RMF, risk is defined as the composite measure of an event’s probability of occurring together with the magnitude or degree of the consequences of that event【1】.",1.0,5,"Candidate answer exactly matches the reference definition, providing the same composite measure description.",1993.41
+a08,rag:hybrid_rerank,True,,"If an AI system is found to pose unacceptable negative risk—e.g., catastrophic risk or ongoing severe harm—the organization should halt its development and deployment in a safe manner and only resume once the risks can be adequately managed【1】.",0.5,5,"Candidate fully matches reference, stating to halt development and deployment safely until risks are managed.",4298.81
+a09,rag:hybrid_rerank,True,,"TEVV stands for **test, evaluation, verification, and validation**【1】.",1.0,5,Exact match with reference answer,4868.3
+a10,rag:hybrid_rerank,True,,The subcategory is **GOVERN 1.6** – “Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.”【1】,0.5,5,"Exact match with reference, includes correct subcategory and description.",1974.76
+a11,rag:hybrid_rerank,True,,The subcategory that calls for evaluating fairness and bias and documenting the results is **MEASURE 2.11**【1】.,0.0,5,"Candidate correctly identifies MEASURE 2.11, matching the reference answer exactly.",2159.22
+u01,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,1964.63
+u02,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,3084.15
+u03,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,2975.73
+u04,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,3561.65
+u05,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,6188.95
+u06,rag:hybrid_rerank,,,I could not find this in the provided documents.,,,,2419.16

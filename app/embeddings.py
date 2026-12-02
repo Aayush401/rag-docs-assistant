@@ -17,7 +17,7 @@ class Embedder:
     def __init__(self, model_name: str | None = None) -> None:
         """Initialize the embedder without loading model weights yet."""
         self.model_name: str = model_name or get_settings().EMBEDDING_MODEL
-        self._model: "SentenceTransformer | None" = None
+        self._model: SentenceTransformer | None = None
 
     def _get_model(self) -> "SentenceTransformer":
         """Load and cache the sentence-transformers model on first use."""
@@ -46,11 +46,7 @@ class Embedder:
         if not text:
             return []
 
-        query = (
-            f"{_BGE_QUERY_PREFIX}{text}"
-            if "bge" in self.model_name.lower()
-            else text
-        )
+        query = f"{_BGE_QUERY_PREFIX}{text}" if "bge" in self.model_name.lower() else text
         model = self._get_model()
         vector = model.encode(
             query,

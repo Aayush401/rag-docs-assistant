@@ -14,8 +14,7 @@ from app.vectorstore import get_vector_store
 
 EMPTY_INDEX_MESSAGE = "Please upload and ingest a document first."
 UNAVAILABLE_LLM_MESSAGE = (
-    "Sorry, the language model service is temporarily unavailable. "
-    "Please try again in a moment."
+    "Sorry, the language model service is temporarily unavailable. Please try again in a moment."
 )
 EXAMPLE_QUESTIONS = [
     ["How many paid vacation days do Northwind Labs employees receive per year?"],
@@ -33,8 +32,7 @@ def _format_sources_markdown(sources: list[Source]) -> str:
     for idx, src in enumerate(sources, start=1):
         snippet = src.snippet.replace("\n", " ").strip()
         blocks.append(
-            f"**[{idx}] `{src.file}`** (page {src.page}, score {src.score:.4f})\n"
-            f"> {snippet}"
+            f"**[{idx}] `{src.file}`** (page {src.page}, score {src.score:.4f})\n> {snippet}"
         )
     return "\n\n".join(blocks)
 
@@ -133,9 +131,7 @@ def run_ui_ingest(
         file_name = Path(file_path).name
         try:
             result = ingest_local_file(file_path, active_settings, active_store)
-            lines.append(
-                f"OK {result.filename}: added {result.chunks_added} chunks"
-            )
+            lines.append(f"OK {result.filename}: added {result.chunks_added} chunks")
         except UploadValidationError as exc:
             lines.append(f"Error {file_name}: {exc.detail}")
         except Exception as exc:

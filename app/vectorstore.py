@@ -1,8 +1,8 @@
 """Persistent Chroma vector store paired with an in-memory BM25 keyword index."""
 
-from functools import lru_cache
 import hashlib
 import re
+from functools import lru_cache
 from typing import Any
 
 import chromadb
@@ -90,9 +90,7 @@ class VectorStore:
             existing_ids.update(existing.get("ids", []))
 
         new_items = [
-            (doc_id, chunk)
-            for doc_id, chunk in deduped_by_id.items()
-            if doc_id not in existing_ids
+            (doc_id, chunk) for doc_id, chunk in deduped_by_id.items() if doc_id not in existing_ids
         ]
         if not new_items:
             return 0
@@ -142,7 +140,7 @@ class VectorStore:
         distances = (results.get("distances") or [[]])[0]
 
         hits: list[dict[str, Any]] = []
-        for doc_id, text, meta, distance in zip(ids, documents, metadatas, distances):
+        for doc_id, text, meta, distance in zip(ids, documents, metadatas, distances, strict=True):
             meta_dict = meta or {}
             hits.append(
                 {
@@ -166,7 +164,7 @@ class VectorStore:
         metadatas = data.get("metadatas") or []
 
         chunks: list[dict[str, Any]] = []
-        for doc_id, text, meta in zip(ids, documents, metadatas):
+        for doc_id, text, meta in zip(ids, documents, metadatas, strict=True):
             meta_dict = meta or {}
             chunks.append(
                 {

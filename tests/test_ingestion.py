@@ -9,7 +9,9 @@ from app.ingestion import chunk_documents, clean_text, load_documents
 
 def test_clean_text_fixes_hyphenation_and_whitespace() -> None:
     """Verify clean_text joins hyphenated line breaks and normalizes whitespace."""
-    raw = "This is important informa-\ntion   with\t\textra   spaces.\n\nPage 12\n\nNext\nparagraph."
+    raw = (
+        "This is important informa-\ntion   with\t\textra   spaces.\n\nPage 12\n\nNext\nparagraph."
+    )
     cleaned = clean_text(raw)
     assert cleaned == "This is important information with extra spaces.\n\nNext paragraph."
 
@@ -67,7 +69,7 @@ def test_chunk_documents_overlap_repeats_boundary_text() -> None:
     chunks = chunk_documents(docs, chunk_size=80, chunk_overlap=25)
 
     assert len(chunks) >= 2
-    for prev_chunk, next_chunk in zip(chunks, chunks[1:]):
+    for prev_chunk, next_chunk in zip(chunks, chunks[1:], strict=False):
         tail_word = prev_chunk["text"].split()[-1]
         assert next_chunk["text"].startswith(tail_word) or tail_word in next_chunk["text"][:30]
 

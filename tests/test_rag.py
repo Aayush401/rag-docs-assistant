@@ -135,8 +135,12 @@ def test_cache_returns_same_answer_and_calls_llm_once() -> None:
     retriever = FakeRetriever(_sample_chunks())
     llm = FakeLLM("Cached answer [1].")
 
-    first = answer_question("  How many Vacation days? ", top_k=5, mode="hybrid", retriever=retriever, llm=llm)
-    second = answer_question("how many vacation days?", top_k=5, mode="hybrid", retriever=retriever, llm=llm)
+    first = answer_question(
+        "  How many Vacation days? ", top_k=5, mode="hybrid", retriever=retriever, llm=llm
+    )
+    second = answer_question(
+        "how many vacation days?", top_k=5, mode="hybrid", retriever=retriever, llm=llm
+    )
 
     assert first.answer == second.answer == "Cached answer [1]."
     assert len(llm.calls) == 1
@@ -154,9 +158,7 @@ def test_llm_client_falls_back_to_gemini_when_groq_fails(
 
     class FailingGroq:
         def __init__(self, **kwargs: Any) -> None:
-            self.chat = SimpleNamespace(
-                completions=SimpleNamespace(create=self._create)
-            )
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
 
         def _create(self, **kwargs: Any) -> Any:
             raise ValueError("Groq failure")
@@ -191,9 +193,7 @@ def test_llm_client_raises_unavailable_when_both_fail(
 
     class FailingGroq:
         def __init__(self, **kwargs: Any) -> None:
-            self.chat = SimpleNamespace(
-                completions=SimpleNamespace(create=self._create)
-            )
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
 
         def _create(self, **kwargs: Any) -> Any:
             raise ValueError("Groq failure")
@@ -226,9 +226,7 @@ def test_llm_client_retries_with_higher_max_tokens_on_truncation(
 
     class TruncatingThenOkGroq:
         def __init__(self, **kwargs: Any) -> None:
-            self.chat = SimpleNamespace(
-                completions=SimpleNamespace(create=self._create)
-            )
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
 
         def _create(self, **kwargs: Any) -> Any:
             seen_max_tokens.append(kwargs["max_tokens"])

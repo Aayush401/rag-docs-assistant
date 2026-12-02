@@ -1,16 +1,16 @@
 """FastAPI application exposing document ingestion, RAG query, and Gradio UI."""
 
+import logging
+import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-import logging
 from pathlib import Path
-import time
-from typing import Any
+from typing import Annotated, Any
 
+import gradio as gr
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
-import gradio as gr
 
 from app.config import Settings, get_settings
 from app.ingestion import ingest_path
@@ -121,16 +121,16 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
 
 
 @app.get("/health", response_model=HealthResponse)
-def health(store: VectorStore = Depends(get_store_dep)) -> HealthResponse:
+def health(store: Annotated[VectorStore, Depends(get_store_dep)]) -> HealthResponse:
     """Return service health status and number of indexed chunks."""
     return HealthResponse(status="ok", chunks_indexed=store.count())
 
 
 @app.post("/ingest", response_model=IngestResponse)
 async def ingest_file(
-    file: UploadFile = File(...),
-    settings: Settings = Depends(get_settings_dep),
-    store: VectorStore = Depends(get_store_dep),
+    file: Annotated[UploadFile, File()],
+    settings: Annotated[Settings, Depends(get_settings_dep)],
+    store: Annotated[VectorStore, Depends(get_store_dep)],
 ) -> IngestResponse:
     """Upload, validate, save, and index a .pdf, .txt, or .md document."""
     try:
@@ -138,15 +138,15 @@ async def ingest_file(
         content = await read_upload_with_limit(file, settings.MAX_UPLOAD_MB)
         return save_and_ingest_bytes(file.filename, content, settings, store)
     except UploadValidationError as exc:
-        raise HTTPException(status_code=exc.status_code, detail=exc.detail)
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
 
 
 @app.post("/query", response_model=QueryResponse)
 def query_documents(
     payload: QueryRequest,
-    store: VectorStore = Depends(get_store_dep),
-    retriever: Retriever = Depends(get_retriever_dep),
-    llm: LLMClient = Depends(get_llm_dep),
+    store: Annotated[VectorStore, Depends(get_store_dep)],
+    retriever: Annotated[Retriever, Depends(get_retriever_dep)],
+    llm: Annotated[LLMClient, Depends(get_llm_dep)],
 ) -> QueryResponse:
     """Answer a user question grounded in the currently indexed documents."""
     if store.count() == 0:
@@ -163,15 +163,15 @@ def query_documents(
             retriever=retriever,
             llm=llm,
         )
-    except LLMUnavailableError:
+    except LLMUnavailableError as exc:
         raise HTTPException(
             status_code=503,
             detail="LLM service is temporarily unavailable. Please try again later.",
-        )
+        ) from exc
 
 
 @app.delete("/reset")
-def reset_store(store: VectorStore = Depends(get_store_dep)) -> dict[str, str]:
+def reset_store(store: Annotated[VectorStore, Depends(get_store_dep)]) -> dict[str, str]:
     """Clear all indexed chunks from the vector store and reset the answer cache."""
     store.reset()
     clear_cache()

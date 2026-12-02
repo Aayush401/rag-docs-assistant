@@ -1,7 +1,7 @@
 """Run real ingestion and compare vector vs. BM25 search on sample_docs."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:

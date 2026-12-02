@@ -3,12 +3,12 @@
 from functools import lru_cache
 from typing import Any
 
+import groq
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
-import groq
 from groq import Groq
-import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 from app.config import Settings, get_settings
@@ -249,9 +249,7 @@ class LLMClient:
             except Exception:
                 pass
 
-        raise LLMUnavailableError(
-            "All configured LLM providers failed or have no API key set."
-        )
+        raise LLMUnavailableError("All configured LLM providers failed or have no API key set.")
 
 
 @lru_cache

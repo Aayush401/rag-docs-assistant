@@ -1,8 +1,8 @@
 """Compare all four retrieval modes side by side on sample questions."""
 
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -46,9 +46,7 @@ def main() -> None:
             print(f"  [{mode}] ({elapsed_ms:.1f} ms)")
             for rank, item in enumerate(results, start=1):
                 snippet = item["text"][:120].replace("\n", " ")
-                print(
-                    f"    {rank}. {item['file']} (page {item['page']}) | {snippet}"
-                )
+                print(f"    {rank}. {item['file']} (page {item['page']}) | {snippet}")
 
 
 if __name__ == "__main__":

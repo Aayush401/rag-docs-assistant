@@ -30,4 +30,4 @@
 | Mode | Judge Avg | Keyword Score | Citation Rate | Refusal Acc | False Refusal | P50 (ms) | P95 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `hybrid` | 4.76 | 0.762 | 0.294 | 1.000 | 0.059 | 2094.1 | 9214.4 |
-| `hybrid_rerank` | 4.88 | 0.823 | 0.280 | 0.000 | 0.000 | 3854.4 | 16672.8 |
+| `hybrid_rerank` | 4.91 | 0.804 | 0.265 | 1.000 | 0.000 | 3179.1 | 13850.0 |

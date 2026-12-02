@@ -1,12 +1,12 @@
 """Generate draft evaluation questions from data/sample_docs using the LLM."""
 
-from collections import defaultdict
 import json
-from pathlib import Path
 import random
 import re
 import sys
 import time
+from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -119,8 +119,7 @@ def main() -> None:
 
     for idx, chunk in enumerate(selected_chunks, start=1):
         user_prompt = (
-            f"Document: {chunk['file']} (page {chunk['page']})\n"
-            f"Passage:\n{chunk['text']}\n\nJSON:"
+            f"Document: {chunk['file']} (page {chunk['page']})\nPassage:\n{chunk['text']}\n\nJSON:"
         )
         try:
             result = llm.generate(_SYSTEM_PROMPT, user_prompt)
@@ -133,7 +132,10 @@ def main() -> None:
             parsed = None
 
         if parsed is None:
-            print(f"[{idx}/{total}] Warning: invalid JSON from LLM for {chunk['file']} p{chunk['page']}; skipped.")
+            print(
+                f"[{idx}/{total}] Warning: invalid JSON from LLM "
+                f"for {chunk['file']} p{chunk['page']}; skipped."
+            )
         else:
             draft_id = f"draft_{len(drafts) + 1:03d}"
             drafts.append(
@@ -154,7 +156,9 @@ def main() -> None:
             time.sleep(_SLEEP_SECONDS)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(drafts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output_path.write_text(
+        json.dumps(drafts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"\nSaved {len(drafts)} draft questions to {output_path}.")
 
 

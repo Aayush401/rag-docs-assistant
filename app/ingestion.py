@@ -1,8 +1,8 @@
 """Document loading, text cleaning, and chunking utilities for RAG ingestion."""
 
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
-import re
 from typing import Any
 
 from pypdf import PdfReader
@@ -32,8 +32,7 @@ def _load_single_file(file_path: Path) -> list[dict[str, Any]]:
             text = page.extract_text() or ""
             if not text.strip():
                 print(
-                    f"Warning: Skipping '{file_path.name}' page {page_num} "
-                    "(no extractable text)."
+                    f"Warning: Skipping '{file_path.name}' page {page_num} (no extractable text)."
                 )
                 continue
             docs.append({"text": text, "file": file_path.name, "page": page_num})
@@ -82,9 +81,7 @@ def clean_text(text: str) -> str:
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     normalized = _HYPHEN_BREAK_RE.sub(r"\1\2", normalized)
 
-    kept_lines = [
-        line for line in normalized.split("\n") if not _PAGE_NUMBER_RE.match(line)
-    ]
+    kept_lines = [line for line in normalized.split("\n") if not _PAGE_NUMBER_RE.match(line)]
     rejoined = "\n".join(kept_lines)
 
     paragraphs: list[str] = []

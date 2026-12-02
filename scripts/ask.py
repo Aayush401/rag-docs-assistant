@@ -1,8 +1,8 @@
 """CLI script to ask a question against indexed documents."""
 
 import argparse
-from pathlib import Path
 import sys
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -62,9 +62,7 @@ def main() -> None:
         print("  (none)")
     else:
         for idx, source in enumerate(response.sources, start=1):
-            print(
-                f"  [{idx}] {source.file} (page {source.page}) | score={source.score:.4f}"
-            )
+            print(f"  [{idx}] {source.file} (page {source.page}) | score={source.score:.4f}")
 
 
 if __name__ == "__main__":

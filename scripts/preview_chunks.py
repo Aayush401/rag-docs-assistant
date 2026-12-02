@@ -1,7 +1,7 @@
 """Preview ingestion output on the sample documents folder."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -19,9 +19,7 @@ def main() -> None:
     unique_files = {doc["file"] for doc in raw_docs}
     total_pages = len(raw_docs)
     total_chunks = len(chunks)
-    avg_length = (
-        sum(len(chunk["text"]) for chunk in chunks) / total_chunks if total_chunks else 0.0
-    )
+    avg_length = sum(len(chunk["text"]) for chunk in chunks) / total_chunks if total_chunks else 0.0
 
     print(f"Total files: {len(unique_files)}")
     print(f"Total pages: {total_pages}")

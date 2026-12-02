@@ -3,8 +3,8 @@
 from pathlib import Path
 from typing import Any
 
-from fastapi.testclient import TestClient
 import pytest
+from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.llm import LLMUnavailableError

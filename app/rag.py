@@ -1,7 +1,7 @@
 """RAG orchestration: context formatting, grounded prompting, and response caching."""
 
-from collections import OrderedDict
 import time
+from collections import OrderedDict
 from typing import Any
 
 from app.llm import get_llm
@@ -17,7 +17,7 @@ SYSTEM_PROMPT = (
     "- Every sentence that states a fact must end with a citation like [1]. "
     "Use square brackets with plain digits only. "
     'Example: "Employees get 24 days of leave [1]."\n'
-    '- If the context does not contain the answer, reply exactly: '
+    "- If the context does not contain the answer, reply exactly: "
     f'"{REFUSAL_MESSAGE}"\n'
     "- Never use outside knowledge or guess missing facts.\n"
     "- Keep your answer clear and concise.\n"
