@@ -1,30 +1,49 @@
-"""Sentence-transformers embedding wrapper with lazy loading and BGE query prefixing."""
+"""Lazy embedding wrapper supporting sentence-transformers and fastembed backends."""
 
+import os
 from functools import lru_cache
-from typing import TYPE_CHECKING
+from typing import Any
 
 from app.config import get_settings
 
-if TYPE_CHECKING:
-    from sentence_transformers import SentenceTransformer
-
 _BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+_VALID_BACKENDS = {"sentence_transformers", "fastembed"}
 
 
 class Embedder:
-    """Wrapper around a sentence-transformers model with lazy initialization."""
+    """Unified embedder supporting local sentence-transformers or lightweight fastembed."""
 
-    def __init__(self, model_name: str | None = None) -> None:
-        """Initialize the embedder without loading model weights yet."""
-        self.model_name: str = model_name or get_settings().EMBEDDING_MODEL
-        self._model: SentenceTransformer | None = None
+    def __init__(
+        self,
+        model_name: str | None = None,
+        backend: str | None = None,
+    ) -> None:
+        """Initialize the embedder lazily without importing or loading weights yet."""
+        settings = get_settings()
+        self.model_name: str = model_name or settings.EMBEDDING_MODEL
+        self.backend: str = (backend or settings.EMBEDDING_BACKEND).strip().lower()
+        if self.backend not in _VALID_BACKENDS:
+            raise ValueError(
+                f"Unsupported EMBEDDING_BACKEND '{self.backend}'. "
+                f"Choose from: {', '.join(sorted(_VALID_BACKENDS))}."
+            )
+        self._model: Any = None
 
-    def _get_model(self) -> "SentenceTransformer":
-        """Load and cache the sentence-transformers model on first use."""
+    def _get_model(self) -> Any:
+        """Load and cache the configured backend model on first use."""
         if self._model is None:
-            from sentence_transformers import SentenceTransformer
+            if self.backend == "fastembed":
+                from fastembed import TextEmbedding
 
-            self._model = SentenceTransformer(self.model_name)
+                cache_dir = os.getenv("FASTEMBED_CACHE_PATH") or None
+                self._model = TextEmbedding(
+                    model_name=self.model_name,
+                    cache_dir=cache_dir,
+                )
+            else:
+                from sentence_transformers import SentenceTransformer
+
+                self._model = SentenceTransformer(self.model_name)
         return self._model
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
@@ -33,6 +52,9 @@ class Embedder:
             return []
 
         model = self._get_model()
+        if self.backend == "fastembed":
+            return [vec.tolist() for vec in model.embed(texts, batch_size=32)]
+
         vectors = model.encode(
             texts,
             batch_size=32,
@@ -42,12 +64,15 @@ class Embedder:
         return vectors.tolist()
 
     def embed_query(self, text: str) -> list[float]:
-        """Embed a single search query, applying the BGE query prefix when needed."""
+        """Embed a single search query, applying backend-specific query formatting."""
         if not text:
             return []
 
-        query = f"{_BGE_QUERY_PREFIX}{text}" if "bge" in self.model_name.lower() else text
         model = self._get_model()
+        if self.backend == "fastembed":
+            return next(iter(model.query_embed(text))).tolist()
+
+        query = f"{_BGE_QUERY_PREFIX}{text}" if "bge" in self.model_name.lower() else text
         vector = model.encode(
             query,
             normalize_embeddings=True,

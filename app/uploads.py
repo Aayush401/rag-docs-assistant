@@ -13,6 +13,9 @@ from app.schemas import IngestResponse
 
 _SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9._-]")
 _READ_CHUNK_BYTES = 1024 * 1024
+DEMO_MAX_UPLOAD_MB = 5
+DEMO_MAX_FILES_PER_INGEST = 3
+DEMO_MAX_CHUNKS = 3000
 
 
 class UploadValidationError(Exception):
@@ -23,6 +26,22 @@ class UploadValidationError(Exception):
         super().__init__(detail)
         self.status_code = status_code
         self.detail = detail
+
+
+def effective_max_upload_mb(settings: Settings) -> int:
+    """Return the active max upload size in MB, capped at 5 MB in demo mode."""
+    if settings.DEMO_MODE:
+        return min(settings.MAX_UPLOAD_MB, DEMO_MAX_UPLOAD_MB)
+    return settings.MAX_UPLOAD_MB
+
+
+def validate_demo_batch_limit(num_files: int, settings: Settings) -> None:
+    """Enforce the per-ingest file count cap when DEMO_MODE is enabled."""
+    if settings.DEMO_MODE and num_files > DEMO_MAX_FILES_PER_INGEST:
+        raise UploadValidationError(
+            status_code=400,
+            detail=f"Demo mode allows at most {DEMO_MAX_FILES_PER_INGEST} files per ingest.",
+        )
 
 
 def sanitize_filename(raw_name: str | None) -> str:
@@ -77,11 +96,18 @@ def save_and_ingest_bytes(
 ) -> IngestResponse:
     """Validate, save, ingest, and index uploaded bytes into the vector store."""
     safe_name = validate_extension(raw_name)
-    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
+    max_mb = effective_max_upload_mb(settings)
+    max_bytes = max_mb * 1024 * 1024
     if len(content) > max_bytes:
         raise UploadValidationError(
             status_code=413,
-            detail=f"File exceeds maximum allowed size of {settings.MAX_UPLOAD_MB} MB.",
+            detail=f"File exceeds maximum allowed size of {max_mb} MB.",
+        )
+
+    if settings.DEMO_MODE and store.count() >= DEMO_MAX_CHUNKS:
+        raise UploadValidationError(
+            status_code=400,
+            detail=f"Demo mode index limit ({DEMO_MAX_CHUNKS} chunks) reached.",
         )
 
     upload_dir = Path(settings.UPLOAD_DIR)
@@ -96,6 +122,15 @@ def save_and_ingest_bytes(
             raise UploadValidationError(
                 status_code=422,
                 detail="No extractable text found in the uploaded file.",
+            )
+        if settings.DEMO_MODE and store.count() + len(chunks) > DEMO_MAX_CHUNKS:
+            dest_path.unlink(missing_ok=True)
+            raise UploadValidationError(
+                status_code=400,
+                detail=(
+                    f"Ingestion refused: adding {len(chunks)} chunks would exceed "
+                    f"the demo limit of {DEMO_MAX_CHUNKS} indexed chunks."
+                ),
             )
         chunks_added = store.add_chunks(chunks)
     except UploadValidationError:
@@ -122,10 +157,11 @@ def ingest_local_file(
     """Validate and ingest a local file (e.g. from Gradio file upload)."""
     path = Path(file_path)
     validate_extension(path.name)
-    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
+    max_mb = effective_max_upload_mb(settings)
+    max_bytes = max_mb * 1024 * 1024
     if path.stat().st_size > max_bytes:
         raise UploadValidationError(
             status_code=413,
-            detail=f"File exceeds maximum allowed size of {settings.MAX_UPLOAD_MB} MB.",
+            detail=f"File exceeds maximum allowed size of {max_mb} MB.",
         )
     return save_and_ingest_bytes(path.name, path.read_bytes(), settings, store)

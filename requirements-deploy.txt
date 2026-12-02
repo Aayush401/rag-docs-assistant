@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+chromadb
+fastembed
+rank_bm25
+pypdf
+groq
+google-genai
+gradio
+tenacity
+numpy
+python-multipart

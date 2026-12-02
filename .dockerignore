@@ -1,0 +1,14 @@
+.venv/
+.git/
+.github/
+tests/
+eval/
+chroma_db/
+data/uploads/
+.env
+.coverage
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.log

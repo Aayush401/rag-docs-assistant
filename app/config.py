@@ -17,9 +17,13 @@ class Settings(BaseSettings):
 
     GROQ_API_KEY: str = Field(default="", repr=False)
     GEMINI_API_KEY: str = Field(default="", repr=False)
+    ADMIN_TOKEN: str = Field(default="", repr=False)
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     GEMINI_MODEL: str = "gemini-2.5-flash"
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+    EMBEDDING_BACKEND: str = "sentence_transformers"
+    RERANKER_ENABLED: bool = True
+    DEMO_MODE: bool = False
     CHROMA_DIR: str = "./chroma_db"
     UPLOAD_DIR: str = "./data/uploads"
     SAMPLE_DOCS_DIR: str = "./data/sample_docs"

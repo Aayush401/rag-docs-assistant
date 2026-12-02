@@ -8,11 +8,16 @@ import gradio as gr
 from app.config import Settings, get_settings
 from app.llm import LLMUnavailableError
 from app.rag import answer_question, clear_cache
+from app.ratelimit import RateLimiter, get_rate_limiter
+from app.retriever import get_available_modes
 from app.schemas import Source
-from app.uploads import UploadValidationError, ingest_local_file
+from app.uploads import UploadValidationError, ingest_local_file, validate_demo_batch_limit
 from app.vectorstore import get_vector_store
 
 EMPTY_INDEX_MESSAGE = "Please upload and ingest a document first."
+RATE_LIMIT_MESSAGE = (
+    "Rate limit exceeded (10 requests per minute). Please wait a moment before asking again."
+)
 UNAVAILABLE_LLM_MESSAGE = (
     "Sorry, the language model service is temporarily unavailable. Please try again in a moment."
 )
@@ -37,6 +42,20 @@ def _format_sources_markdown(sources: list[Source]) -> str:
     return "\n\n".join(blocks)
 
 
+def _extract_gradio_ip(request: gr.Request | None) -> str:
+    """Extract caller IP from a Gradio request object."""
+    if request is None:
+        return "local"
+    headers = getattr(request, "headers", None) or {}
+    forwarded = headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    client = getattr(request, "client", None)
+    if client and getattr(client, "host", None):
+        return str(client.host)
+    return "local"
+
+
 def run_ui_ask(
     question: str,
     history: list[dict[str, str]] | None,
@@ -45,6 +64,8 @@ def run_ui_ask(
     store: Any | None = None,
     retriever: Any | None = None,
     llm: Any | None = None,
+    client_id: str = "local",
+    rate_limiter: RateLimiter | None = None,
 ) -> tuple[list[dict[str, str]], str, str, str, str]:
     """Run one Ask interaction and return updated chat, question, sources, and metadata."""
     chat_history = list(history or [])
@@ -57,6 +78,22 @@ def run_ui_ask(
             "No sources for this answer.",
             "Warning: Please enter a question before clicking Ask.",
             "Please enter a question.",
+        )
+
+    active_limiter = rate_limiter if rate_limiter is not None else get_rate_limiter()
+    if not active_limiter.check_and_record(client_id):
+        chat_history.extend(
+            [
+                {"role": "user", "content": cleaned_question},
+                {"role": "assistant", "content": RATE_LIMIT_MESSAGE},
+            ]
+        )
+        return (
+            chat_history,
+            "",
+            "No sources for this answer.",
+            "Rate limit exceeded (10/min).",
+            RATE_LIMIT_MESSAGE,
         )
 
     active_store = store if store is not None else get_vector_store()
@@ -124,6 +161,11 @@ def run_ui_ingest(
         return "Please select at least one .pdf, .txt, or .md file first."
 
     active_settings = settings or get_settings()
+    try:
+        validate_demo_batch_limit(len(files), active_settings)
+    except UploadValidationError as exc:
+        return f"Error: {exc.detail}"
+
     active_store = store if store is not None else get_vector_store()
 
     lines: list[str] = []
@@ -169,6 +211,10 @@ def run_ui_reset(
 
 def build_ui() -> gr.Blocks:
     """Build and return the Gradio Blocks UI for RAG Docs Assistant."""
+    settings = get_settings()
+    available_modes = get_available_modes(settings.RERANKER_ENABLED)
+    show_reset = not settings.DEMO_MODE
+
     with gr.Blocks(title="RAG Docs Assistant") as demo:
         gr.Markdown("# RAG Docs Assistant")
         gr.Markdown(
@@ -193,8 +239,9 @@ def build_ui() -> gr.Blocks:
                 confirm_reset = gr.Checkbox(
                     label="I understand this deletes all indexed documents",
                     value=False,
+                    visible=show_reset,
                 )
-                reset_btn = gr.Button("Reset index", variant="stop")
+                reset_btn = gr.Button("Reset index", variant="stop", visible=show_reset)
 
             with gr.Column(scale=2):
                 chatbot = gr.Chatbot(label="Chat", height=420)
@@ -207,7 +254,7 @@ def build_ui() -> gr.Blocks:
                 with gr.Row():
                     mode_dropdown = gr.Dropdown(
                         label="Retrieval Mode",
-                        choices=["vector", "bm25", "hybrid", "hybrid_rerank"],
+                        choices=available_modes,
                         value="hybrid",
                     )
                     top_k_slider = gr.Slider(
@@ -232,12 +279,14 @@ def build_ui() -> gr.Blocks:
             history: list[dict[str, str]] | None,
             mode: str,
             top_k: int,
+            request: gr.Request,
         ) -> tuple[list[dict[str, str]], str, str, str]:
             updated_history, cleared_q, sources, meta, warning_msg = run_ui_ask(
                 question=question,
                 history=history,
                 mode=mode,
                 top_k=top_k,
+                client_id=_extract_gradio_ip(request),
             )
             if warning_msg:
                 gr.Warning(warning_msg)

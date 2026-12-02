@@ -9,9 +9,12 @@ from app.config import get_settings
 from app.embeddings import Embedder, get_embedder
 from app.llm import get_llm
 from app.rag import clear_cache
+from app.ratelimit import get_rate_limiter
 from app.reranker import Reranker, get_reranker
 from app.retriever import get_retriever
 from app.vectorstore import get_vector_store
+
+ORIG_EMBEDDER_GET_MODEL = Embedder._get_model
 
 
 @pytest.fixture(autouse=True)
@@ -32,6 +35,8 @@ def isolate_test_environment(
         get_reranker.cache_clear()
         get_retriever.cache_clear()
         get_llm.cache_clear()
+        get_rate_limiter().reset()
+        get_rate_limiter.cache_clear()
         clear_cache()
 
     def _block_llm_call(*args: Any, **kwargs: Any) -> Any:

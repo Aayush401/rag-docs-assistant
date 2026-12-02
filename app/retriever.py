@@ -3,12 +3,20 @@
 from functools import lru_cache
 from typing import Any
 
+from app.config import get_settings
 from app.reranker import Reranker, get_reranker
 from app.vectorstore import VectorStore, get_vector_store
 
 VALID_MODES = {"vector", "bm25", "hybrid", "hybrid_rerank"}
+_BASE_MODES = ["vector", "bm25", "hybrid"]
 _HYBRID_CANDIDATES = 20
 _RERANK_CANDIDATES = 20
+
+
+def get_available_modes(reranker_enabled: bool | None = None) -> list[str]:
+    """Return UI/API retrieval modes based on whether reranking is enabled."""
+    enabled = get_settings().RERANKER_ENABLED if reranker_enabled is None else reranker_enabled
+    return [*_BASE_MODES, "hybrid_rerank"] if enabled else list(_BASE_MODES)
 
 
 def reciprocal_rank_fusion(
@@ -53,10 +61,19 @@ class Retriever:
         self,
         store: VectorStore | None = None,
         reranker: Reranker | None = None,
+        reranker_enabled: bool | None = None,
     ) -> None:
-        """Initialize the retriever with a vector store and cross-encoder reranker."""
+        """Initialize the retriever with a vector store and optional reranker."""
+        self.reranker_enabled: bool = (
+            get_settings().RERANKER_ENABLED if reranker_enabled is None else reranker_enabled
+        )
         self.store: Any = store if store is not None else get_vector_store()
-        self.reranker: Any = reranker if reranker is not None else get_reranker()
+        if reranker is not None:
+            self.reranker: Any = reranker
+        elif self.reranker_enabled:
+            self.reranker = get_reranker()
+        else:
+            self.reranker = None
 
     def retrieve(
         self,
@@ -84,7 +101,7 @@ class Retriever:
         bm25_hits = self.store.bm25_search(query, _HYBRID_CANDIDATES)
         fused = reciprocal_rank_fusion([vector_hits, bm25_hits])
 
-        if mode == "hybrid":
+        if mode == "hybrid" or not self.reranker_enabled or self.reranker is None:
             return fused[:k]
 
         top_candidates = fused[:_RERANK_CANDIDATES]

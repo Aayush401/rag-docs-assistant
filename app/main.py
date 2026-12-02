@@ -1,6 +1,7 @@
 """FastAPI application exposing document ingestion, RAG query, and Gradio UI."""
 
 import logging
+import secrets
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -8,19 +9,22 @@ from pathlib import Path
 from typing import Annotated, Any
 
 import gradio as gr
-from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse, Response
 
 from app.config import Settings, get_settings
 from app.ingestion import ingest_path
 from app.llm import LLMClient, LLMUnavailableError, get_llm
 from app.rag import answer_question, clear_cache
-from app.retriever import Retriever, get_retriever
+from app.ratelimit import RateLimiter, get_rate_limiter
+from app.retriever import Retriever, get_available_modes, get_retriever
 from app.schemas import HealthResponse, IngestResponse, QueryRequest, QueryResponse
 from app.ui import build_ui
 from app.uploads import (
     UploadValidationError,
+    effective_max_upload_mb,
     read_upload_with_limit,
     save_and_ingest_bytes,
     validate_extension,
@@ -54,8 +58,23 @@ def get_llm_dep() -> LLMClient:
     return get_llm()
 
 
+def get_rate_limiter_dep() -> RateLimiter:
+    """Provide the shared per-IP rate limiter as a FastAPI dependency."""
+    return get_rate_limiter()
+
+
+def _extract_client_ip(request: Request) -> str:
+    """Extract the caller IP from X-Forwarded-For or client socket metadata."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
+
+
 def _ingest_startup_docs() -> None:
-    """Ingest sample_docs on startup when the vector store is empty."""
+    """Ingest sample_docs on startup only when the vector store is empty."""
     settings = get_settings()
     store = get_vector_store()
     if store.count() == 0:
@@ -83,6 +102,24 @@ app = FastAPI(
     description="Hybrid RAG assistant over PDF, Markdown, and text documents.",
     lifespan=lifespan,
 )
+
+
+def _custom_openapi() -> dict[str, Any]:
+    """Filter disabled retrieval modes from the generated OpenAPI schema."""
+    schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description=app.description,
+        routes=app.routes,
+    )
+    query_schema = schema.get("components", {}).get("schemas", {}).get("QueryRequest", {})
+    mode_prop = query_schema.get("properties", {}).get("mode")
+    if isinstance(mode_prop, dict) and "enum" in mode_prop:
+        mode_prop["enum"] = get_available_modes()
+    return schema
+
+
+app.openapi = _custom_openapi  # type: ignore[method-assign]
 
 # Restrict allow_origins to trusted frontend domains in production.
 app.add_middleware(
@@ -135,7 +172,8 @@ async def ingest_file(
     """Upload, validate, save, and index a .pdf, .txt, or .md document."""
     try:
         validate_extension(file.filename)
-        content = await read_upload_with_limit(file, settings.MAX_UPLOAD_MB)
+        max_mb = effective_max_upload_mb(settings)
+        content = await read_upload_with_limit(file, max_mb)
         return save_and_ingest_bytes(file.filename, content, settings, store)
     except UploadValidationError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
@@ -143,12 +181,21 @@ async def ingest_file(
 
 @app.post("/query", response_model=QueryResponse)
 def query_documents(
+    request: Request,
     payload: QueryRequest,
     store: Annotated[VectorStore, Depends(get_store_dep)],
     retriever: Annotated[Retriever, Depends(get_retriever_dep)],
     llm: Annotated[LLMClient, Depends(get_llm_dep)],
+    rate_limiter: Annotated[RateLimiter, Depends(get_rate_limiter_dep)],
 ) -> QueryResponse:
     """Answer a user question grounded in the currently indexed documents."""
+    client_ip = _extract_client_ip(request)
+    if not rate_limiter.check_and_record(client_ip):
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit exceeded (10 requests per minute). Please wait and try again.",
+        )
+
     if store.count() == 0:
         raise HTTPException(
             status_code=409,
@@ -171,8 +218,17 @@ def query_documents(
 
 
 @app.delete("/reset")
-def reset_store(store: Annotated[VectorStore, Depends(get_store_dep)]) -> dict[str, str]:
+def reset_store(
+    settings: Annotated[Settings, Depends(get_settings_dep)],
+    store: Annotated[VectorStore, Depends(get_store_dep)],
+    x_admin_token: Annotated[str | None, Header(alias="X-Admin-Token")] = None,
+) -> dict[str, str]:
     """Clear all indexed chunks from the vector store and reset the answer cache."""
+    if settings.DEMO_MODE:
+        expected = settings.ADMIN_TOKEN
+        if not expected or not x_admin_token or not secrets.compare_digest(x_admin_token, expected):
+            raise HTTPException(status_code=403, detail="Invalid or missing admin token.")
+
     store.reset()
     clear_cache()
     return {"status": "ok", "message": "Vector store and answer cache cleared."}
