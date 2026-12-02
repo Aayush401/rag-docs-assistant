@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+chromadb
+sentence-transformers
+rank_bm25
+pypdf
+groq
+google-generativeai
+gradio
+pytest
+httpx
+tenacity
+numpy
+python-multipart
